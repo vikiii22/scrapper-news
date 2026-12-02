@@ -2,7 +2,7 @@
 import httpx
 import pytest
 
-from src.ai.client import LLMClient, LLMError
+from src.ai.client import LLMClient, LLMError, LLMTimeoutError
 from src.ai.json_utils import extract_json
 
 
@@ -55,6 +55,21 @@ def test_chat_json_retries_then_raises(monkeypatch, settings):
     monkeypatch.setattr(httpx, "post", failing_post)
 
     with pytest.raises(LLMError):
+        LLMClient(settings).chat_json("sys", "user")
+
+    assert len(calls) == settings.max_retries + 1
+
+
+def test_chat_json_raises_timeout_after_retries(monkeypatch, settings):
+    calls = []
+
+    def failing_post(*args, **kwargs):
+        calls.append(1)
+        raise httpx.TimeoutException("slow")
+
+    monkeypatch.setattr(httpx, "post", failing_post)
+
+    with pytest.raises(LLMTimeoutError):
         LLMClient(settings).chat_json("sys", "user")
 
     assert len(calls) == settings.max_retries + 1

@@ -46,3 +46,10 @@ def test_aggregate_falls_back_on_failed_outcome(
 
     assert final.ai_status == "failed"
     assert final.probabilities == baseline["probabilities"]
+
+
+def test_aggregate_rejects_malformed_baseline(outcome, quality, settings):
+    malformed = {"probabilities": {"1": 50.0, "X": 30.0, "2": 0.0}}
+
+    with pytest.raises(ValueError, match="sumar 100"):
+        aggregate(malformed, outcome, quality, settings)

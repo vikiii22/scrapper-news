@@ -81,6 +81,8 @@ def main():
     # Convertir datos raw a objetos Match
     historical_matches = []
     for m in historical_matches_raw:
+        if m.get("home_score") is None or m.get("away_score") is None:
+            continue
         try:
             historical_matches.append(
                 match_from_raw(m, status=MatchStatus.FINISHED)

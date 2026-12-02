@@ -1,5 +1,8 @@
 """Tests para los prompts y la ejecución de los analistas."""
+import pytest
+
 from src.ai.analyst import run_analyses
+from src.ai.client import LLMConnectionError
 from src.ai.prompts import build_analysis_messages
 
 
@@ -43,3 +46,28 @@ def test_run_analyses_respects_concurrency(dossiers, tracking_client, settings):
     run_analyses(dossiers, tracking_client, settings)
 
     assert tracking_client.max_concurrent <= settings.concurrency
+
+
+def test_run_analyses_degrades_timeout_to_failed_match(
+    dossiers, timeout_client, settings
+):
+    outcomes = run_analyses(dossiers, timeout_client, settings)
+
+    assert outcomes[0].result is None
+    assert "timeout" in outcomes[0].error.lower()
+
+
+def test_run_analyses_repairs_invalid_json_once(
+    dossiers, repair_client, settings
+):
+    outcomes = run_analyses(dossiers[:1], repair_client, settings)
+
+    assert outcomes[0].result is not None
+    assert repair_client.calls == 2
+
+
+def test_run_analyses_propagates_connection_error(
+    dossiers, connection_error_client, settings
+):
+    with pytest.raises(LLMConnectionError):
+        run_analyses(dossiers, connection_error_client, settings)

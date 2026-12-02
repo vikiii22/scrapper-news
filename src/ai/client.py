@@ -13,6 +13,18 @@ class LLMConnectionError(LLMError):
     """El servidor no está disponible o rechazó la petición."""
 
 
+class LLMTimeoutError(LLMError):
+    """Una petición concreta agotó su tiempo; el resto de la jornada sigue."""
+
+
+class LLMJSONError(LLMError):
+    """El modelo devolvió contenido que no se pudo parsear como JSON."""
+
+    def __init__(self, message: str, raw: str = ""):
+        super().__init__(message)
+        self.raw = raw
+
+
 class LLMClient:
     """Cliente HTTP que pide respuestas JSON y reintenta fallos transitorios."""
 
@@ -54,7 +66,10 @@ class LLMClient:
                     headers=headers,
                     timeout=self.settings.timeout_seconds,
                 )
-            except (httpx.TimeoutException, httpx.HTTPError) as exc:
+            except httpx.TimeoutException as exc:
+                last_error = LLMTimeoutError(str(exc))
+                continue
+            except httpx.HTTPError as exc:
                 last_error = LLMConnectionError(str(exc))
                 continue
 
@@ -67,7 +82,9 @@ class LLMClient:
                 try:
                     return extract_json(content)
                 except ValueError as exc:
-                    raise LLMError(f"JSON inválido del LLM: {exc}") from exc
+                    raise LLMJSONError(
+                        f"JSON inválido del LLM: {exc}", raw=content
+                    ) from exc
 
             body = response.text or ""
             if (
@@ -86,6 +103,23 @@ class LLMClient:
 
             raise LLMConnectionError(f"HTTP {response.status_code}: {body[:200]}")
 
+        if isinstance(last_error, LLMTimeoutError):
+            raise LLMTimeoutError(
+                f"No se pudo obtener respuesta del LLM: {last_error}"
+            )
         raise LLMConnectionError(
             f"No se pudo obtener respuesta del LLM: {last_error}"
         )
+
+
+def request_json(client, system: str, user: str) -> dict:
+    """Pide JSON y hace una única reparación si el modelo lo devolvió mal."""
+    try:
+        return client.chat_json(system, user)
+    except LLMJSONError as exc:
+        repair_user = (
+            f"{user}\n\n---\n"
+            f"Tu respuesta anterior no era JSON válido: {exc}. "
+            "Devuelve SOLO el objeto JSON, sin markdown ni texto adicional."
+        )
+        return client.chat_json(system, repair_user)

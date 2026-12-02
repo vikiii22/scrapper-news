@@ -7,6 +7,11 @@ from dataclasses import replace
 
 import pytest
 
+from src.ai.client import (
+    LLMConnectionError,
+    LLMJSONError,
+    LLMTimeoutError,
+)
 from src.ai.schemas import AnalysisOutcome, AnalysisResult
 from src.ai.settings import AISettings
 
@@ -399,6 +404,31 @@ class WrongIdClient:
         return _analysis_payload("q99")
 
 
+class TimeoutClient:
+    def chat_json(self, system, user):
+        raise LLMTimeoutError("timeout de prueba")
+
+
+class ConnectionErrorClient:
+    def chat_json(self, system, user):
+        raise LLMConnectionError("servidor caído")
+
+
+class RepairClient:
+    def __init__(self):
+        self.calls = 0
+        self.lock = threading.Lock()
+
+    def chat_json(self, system, user):
+        with self.lock:
+            self.calls += 1
+            call_number = self.calls
+        if call_number == 1:
+            raise LLMJSONError("json roto", raw="not json")
+        dossier = _dossier_from_prompt(user)
+        return _analysis_payload(dossier["match_id"])
+
+
 class TrackingClient:
     def __init__(self):
         self.calls = 0
@@ -450,6 +480,21 @@ def bad_client():
 @pytest.fixture
 def wrong_id_client():
     return WrongIdClient()
+
+
+@pytest.fixture
+def timeout_client():
+    return TimeoutClient()
+
+
+@pytest.fixture
+def connection_error_client():
+    return ConnectionErrorClient()
+
+
+@pytest.fixture
+def repair_client():
+    return RepairClient()
 
 
 @pytest.fixture

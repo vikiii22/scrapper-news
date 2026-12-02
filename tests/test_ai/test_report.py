@@ -1,7 +1,8 @@
 """Tests del informe de jornada y de la escritura de salidas."""
 import json
 
-from src.ai.report import build_report, write_outputs
+from src.ai.report import build_match_record, build_report, write_outputs
+from src.ai.schemas import AnalysisOutcome
 
 
 def test_report_counts_statuses_and_discrepancies(finals, outcomes, dossiers, settings):
@@ -27,3 +28,21 @@ def test_write_outputs_does_not_overwrite_baseline(tmp_path, records, report):
     assert paths[1].name == "upcoming_match_predictions_ai.json"
     assert paths[2].name == "ai_jornada_report.json"
     assert json.loads(paths[0].read_text(encoding="utf-8"))
+
+
+def test_record_keeps_original_and_revised(dossiers, outcomes, finals):
+    revised_result = outcomes[0].result.model_copy(
+        update={"recommended_sign": "X", "revised": True}
+    )
+    revised = AnalysisOutcome(
+        match_id="q1",
+        result=revised_result,
+        sign_changed=True,
+    )
+
+    record = build_match_record(
+        dossiers[0], revised, finals[0], original_outcome=outcomes[0]
+    )
+
+    assert record["ai_analysis"]["recommended_sign"] == "1"
+    assert record["debate"]["revised_analysis"]["recommended_sign"] == "X"

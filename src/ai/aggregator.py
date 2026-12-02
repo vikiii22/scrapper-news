@@ -1,4 +1,6 @@
 """Agregación determinista del baseline y los ajustes propuestos por la IA."""
+import math
+
 from .schemas import AnalysisOutcome, FinalPrediction
 
 
@@ -55,6 +57,31 @@ def _fallback(
     )
 
 
+def _baseline_probabilities(baseline: dict) -> dict[str, float]:
+    raw = baseline.get("probabilities")
+    if not isinstance(raw, dict):
+        raise ValueError("El baseline no tiene probabilidades válidas")
+    try:
+        probabilities = {sign: float(raw[sign]) for sign in SIGNS}
+    except (KeyError, TypeError, ValueError) as exc:
+        raise ValueError(
+            "El baseline debe tener probabilidades '1', 'X' y '2'"
+        ) from exc
+
+    if any(
+        not math.isfinite(value) or value < 0
+        for value in probabilities.values()
+    ):
+        raise ValueError("Las probabilidades del baseline deben ser finitas y >= 0")
+
+    total = sum(probabilities.values())
+    if abs(total - 100.0) > 0.01:
+        raise ValueError(
+            f"Las probabilidades del baseline deben sumar 100 (suman {total:.2f})"
+        )
+    return probabilities
+
+
 def aggregate(
     baseline: dict,
     outcome: AnalysisOutcome,
@@ -62,9 +89,7 @@ def aggregate(
     settings,
 ) -> FinalPrediction:
     """Combina baseline y análisis con las cotas y precedencia del diseño."""
-    probabilities = {
-        sign: float(baseline["probabilities"][sign]) for sign in SIGNS
-    }
+    probabilities = _baseline_probabilities(baseline)
 
     if outcome.result is None:
         return _fallback(outcome.match_id, probabilities, "failed")

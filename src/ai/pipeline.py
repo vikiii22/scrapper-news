@@ -30,6 +30,8 @@ def run_pipeline(
     jornada=None,
 ) -> dict:
     """Ejecuta la capa IA completa o solo construye los dossiers en dry-run."""
+    if limit is not None and limit < 1:
+        raise ValueError("--limit debe ser >= 1")
     if not dry_run:
         if not settings.enabled:
             raise ValueError("La capa IA está desactivada (AI_ENABLED=false)")
@@ -41,9 +43,20 @@ def run_pipeline(
     data = load_context_data(
         Path(baseline_path), Path(data_dir) if data_dir is not None else DATA_DIR
     )
+    if jornada is None:
+        for q_match in getattr(data, "quiniela", []) or []:
+            value = q_match.get("jornada")
+            if value is not None:
+                jornada = value
+                break
+
     dossiers = build_dossiers(data, settings)
     if limit is not None:
         dossiers = dossiers[:limit]
+    if not dossiers:
+        raise ValueError(
+            "No hay partidos en el baseline; ejecuta python main.py analyze primero"
+        )
 
     if dry_run:
         return {"dry_run": True, "dossiers": dossiers}
@@ -59,8 +72,10 @@ def run_pipeline(
         for dossier, outcome in zip(dossiers, revised_outcomes)
     ]
     records = [
-        build_match_record(dossier, outcome, final)
-        for dossier, outcome, final in zip(dossiers, revised_outcomes, finals)
+        build_match_record(dossier, outcome, final, original)
+        for dossier, original, outcome, final in zip(
+            dossiers, outcomes, revised_outcomes, finals
+        )
     ]
     elapsed_seconds = time.perf_counter() - started
     report = build_report(
@@ -70,6 +85,7 @@ def run_pipeline(
         finals,
         dossiers,
         elapsed_seconds=elapsed_seconds,
+        original_outcomes=outcomes,
     )
     write_outputs(records, report, app_api_dir, processed_dir)
 
@@ -128,6 +144,7 @@ def main(argv=None) -> int:
         settings = AISettings.from_env()
         if overrides:
             settings = replace(settings, **overrides)
+        settings._validate()
         result = run_pipeline(
             args.baseline,
             args.app_api_dir,

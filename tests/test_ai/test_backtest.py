@@ -40,3 +40,8 @@ def test_walk_forward_baseline_uses_only_prior_matches(matches_raw):
 
 def test_walk_forward_baseline_skips_insufficient_history(matches_raw):
     assert walk_forward_baseline(matches_raw, min_history=20) == []
+
+
+def test_compute_metrics_rejects_length_mismatch():
+    with pytest.raises(ValueError, match="longitud"):
+        compute_metrics([{"1": 100, "X": 0, "2": 0}], ["1", "2"])

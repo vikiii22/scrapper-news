@@ -1,17 +1,20 @@
 """Informe de la jornada y escritura de las salidas de la capa IA."""
 from datetime import datetime, timezone
 import json
+import os
 from pathlib import Path
 
 
-def build_match_record(dossier: dict, outcome, final) -> dict:
-    """Combina el dossier, el análisis y la predicción final de un partido."""
+def build_match_record(dossier: dict, outcome, final, original_outcome=None) -> dict:
+    """Combina el dossier, el análisis original, el revisado y la predicción final."""
     result = outcome.result
+    original_result = (original_outcome or outcome).result
     debate = None
     if result is not None and (result.revised or outcome.sign_changed):
         debate = {
             "revised": result.revised,
             "sign_changed": outcome.sign_changed,
+            "revised_analysis": result.model_dump(by_alias=True),
             "latency_ms": outcome.latency_ms,
         }
 
@@ -23,7 +26,9 @@ def build_match_record(dossier: dict, outcome, final) -> dict:
         },
         "quiniela_match_number": dossier.get("quiniela_number"),
         "baseline": dossier.get("baseline"),
-        "ai_analysis": result.model_dump(by_alias=True) if result else None,
+        "ai_analysis": (
+            original_result.model_dump(by_alias=True) if original_result else None
+        ),
         "debate": debate,
         "error": outcome.error,
         "final_probabilities": final.probabilities,
@@ -35,14 +40,18 @@ def build_match_record(dossier: dict, outcome, final) -> dict:
     }
 
 
-def _match_summary(dossier: dict, outcome, final) -> dict:
+def _match_summary(dossier: dict, outcome, final, original_outcome=None) -> dict:
     baseline = dossier.get("baseline") or {}
+    original = (original_outcome or outcome).result
+    revised = outcome.result
     return {
         "match_id": outcome.match_id,
         "quiniela_number": dossier.get("quiniela_number"),
         "home_team": dossier["home_team"]["name"],
         "away_team": dossier["away_team"]["name"],
         "baseline_prediction": baseline.get("recommended"),
+        "original_prediction": original.recommended_sign if original else None,
+        "revised_prediction": revised.recommended_sign if revised else None,
         "final_prediction": final.prediction,
         "final_confidence": final.confidence,
         "ai_status": final.ai_status,
@@ -59,9 +68,14 @@ def build_report(
     finals,
     dossiers,
     elapsed_seconds: float = 0.0,
+    original_outcomes=None,
 ) -> dict:
     """Construye el informe de la jornada con contadores y discrepancias."""
     finals_by_match = {final.match_id: final for final in finals}
+    originals_by_match = {
+        outcome.match_id: outcome
+        for outcome in (original_outcomes if original_outcomes is not None else outcomes)
+    }
     counters = {"applied": 0, "skipped": 0, "failed": 0}
     discrepancies = []
     dudosos = []
@@ -81,7 +95,14 @@ def build_report(
             continue
 
         counters[final.ai_status] = counters.get(final.ai_status, 0) + 1
-        matches.append(_match_summary(dossier, outcome, final))
+        matches.append(
+            _match_summary(
+                dossier,
+                outcome,
+                final,
+                originals_by_match.get(outcome.match_id),
+            )
+        )
 
         baseline_sign = (dossier.get("baseline") or {}).get("recommended")
         if baseline_sign != final.prediction:
@@ -139,10 +160,12 @@ def build_report(
 
 
 def _write_json(path: Path, payload) -> None:
-    path.write_text(
+    temp_path = path.with_name(f"{path.name}.tmp")
+    temp_path.write_text(
         json.dumps(payload, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
+    os.replace(temp_path, path)
 
 
 def write_outputs(

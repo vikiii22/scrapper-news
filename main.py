@@ -82,9 +82,9 @@ def main():
         args = parser.parse_args()
         
     if hasattr(args, 'func'):
-        args.func(args)
-    else:
-        parser.print_help()
+        return args.func(args)
+    parser.print_help()
+    return 0
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

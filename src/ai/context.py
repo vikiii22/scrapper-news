@@ -232,16 +232,49 @@ def _load_json_file(path: Path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def _make_default_loader(data_dir: Path):
-    def _loader(name: str):
-        try:
-            from src.utils.mongo_loader import load_mongo_data
+def _validate_baseline_entries(baseline: list[dict]) -> None:
+    """Falla pronto si el baseline está vacío o no viene de ``analyze``."""
+    if not baseline:
+        raise ValueError(
+            "El baseline está vacío; ejecuta python main.py analyze primero"
+        )
+    for entry in baseline:
+        if _as_int(entry.get("quiniela_match_number")) is None:
+            raise ValueError(
+                "Baseline sin quiniela_match_number; "
+                "ejecuta python main.py analyze primero"
+            )
 
-            data = load_mongo_data(name)
-            if data:
-                return data
-        except Exception:
-            pass
+
+def _make_default_loader(data_dir: Path):
+    mongo_state = {"checked": False, "db": None}
+
+    def _mongo_db():
+        if not mongo_state["checked"]:
+            mongo_state["checked"] = True
+            try:
+                from pymongo import MongoClient
+
+                from src.utils.mongo_loader import MONGO_DB, MONGO_URI
+
+                client = MongoClient(
+                    MONGO_URI, serverSelectionTimeoutMS=1500
+                )
+                client.admin.command("ping")
+                mongo_state["db"] = client[MONGO_DB]
+            except Exception:
+                mongo_state["db"] = None
+        return mongo_state["db"]
+
+    def _loader(name: str):
+        db = _mongo_db()
+        if db is not None:
+            try:
+                data = list(db[name].find({}, {"_id": 0}))
+                if data:
+                    return data
+            except Exception:
+                pass
 
         for candidate in (
             data_dir / "raw" / f"{name}.json",
@@ -274,6 +307,8 @@ def load_context_data(
         baseline = baseline.get("matches", [])
     if not isinstance(baseline, list):
         raise ValueError("El baseline debe ser una lista de partidos")
+
+    _validate_baseline_entries(baseline)
 
     if loader is None:
         loader = _make_default_loader(data_dir)
@@ -364,6 +399,29 @@ def _team_info(
     }
 
 
+def _news_for_teams(news: dict, home_name: str, away_name: str) -> dict:
+    """Recorta el feed global a las noticias de los dos equipos del partido."""
+    if not isinstance(news, dict):
+        return {"player_issues": [], "logistic_issues": []}
+
+    teams = {
+        normalize_team_name(home_name),
+        normalize_team_name(away_name),
+    }
+    player_issues = []
+    for issue in news.get("player_issues", []):
+        team = normalize_team_name(
+            issue.get("team") or issue.get("team_name") or ""
+        )
+        if team in teams:
+            player_issues.append(issue)
+
+    return {
+        "player_issues": player_issues,
+        "logistic_issues": news.get("logistic_issues", []),
+    }
+
+
 def _injuries_from_news(news: dict, home_name: str, away_name: str) -> dict:
     player_issues = news.get("player_issues", []) if isinstance(news, dict) else []
     injuries = {"home": [], "away": []}
@@ -429,6 +487,21 @@ def build_dossiers(data: ContextData, settings) -> list[dict]:
             or q_match.get("equipo_visitante")
             or entry["match_info"]["away_team"]
         )
+
+        baseline_home = (entry.get("match_info") or {}).get("home_team", "")
+        baseline_away = (entry.get("match_info") or {}).get("away_team", "")
+        if (
+            normalize_team_name(baseline_home) != normalize_team_name(home_name)
+            or normalize_team_name(baseline_away)
+            != normalize_team_name(away_name)
+        ):
+            raise ValueError(
+                f"El baseline del partido {number} no coincide con la quiniela "
+                f"({baseline_home} vs {baseline_away} != "
+                f"{home_name} vs {away_name}); "
+                "ejecuta python main.py analyze primero"
+            )
+
         match_date = _parse_date(entry["match_info"]["date"])
 
         form_home = summarize_form(
@@ -474,11 +547,14 @@ def build_dossiers(data: ContextData, settings) -> list[dict]:
         losilla = entry.get("losilla_data") or factors.get("losilla_data")
         has_losilla = bool(losilla)
 
+        has_odds = bool(odds_for_match) or bool(factors.get("odds_used"))
+        has_xg = bool(factors.get("xg_used"))
+
         quality = data_quality(
-            has_odds=bool(odds_for_match),
+            has_odds=has_odds,
             has_losilla=has_losilla,
             has_injuries=has_injuries,
-            has_xg=False,
+            has_xg=has_xg,
             matches_home=form_home["matches_analyzed"],
             matches_away=form_away["matches_analyzed"],
         )
@@ -523,14 +599,7 @@ def build_dossiers(data: ContextData, settings) -> list[dict]:
                 "rest_days": {"home": rest_home, "away": rest_away},
                 "importance": importance,
                 "injuries": injuries,
-                "news": {
-                    "player_issues": data.news.get("player_issues", [])
-                    if isinstance(data.news, dict)
-                    else [],
-                    "logistic_issues": data.news.get("logistic_issues", [])
-                    if isinstance(data.news, dict)
-                    else [],
-                },
+                "news": _news_for_teams(data.news, home_name, away_name),
                 "odds": odds_for_match,
                 "losilla": losilla,
                 "baseline": baseline,

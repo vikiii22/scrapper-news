@@ -43,6 +43,10 @@ def _normalized(probabilities: dict) -> dict[str, float]:
 
 def compute_metrics(probabilities, results) -> BacktestMetrics:
     """Calcula accuracy 1X2, log-loss y Brier multiclase."""
+    if len(probabilities) != len(results):
+        raise ValueError(
+            "probabilities y results deben tener la misma longitud"
+        )
     n = len(results)
     if n == 0:
         return BacktestMetrics(n=0, accuracy=0.0, log_loss=0.0, brier=0.0)

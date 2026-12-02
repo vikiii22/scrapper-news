@@ -140,3 +140,18 @@ def test_load_context_data_reads_baseline(tmp_path):
     assert data.baseline[0]["quiniela_match_number"] == 1
     assert data.quiniela == []
     assert data.news == {}
+
+
+def test_load_context_data_rejects_empty_baseline(tmp_path):
+    path = tmp_path / "predictions.json"
+    path.write_text("[]", encoding="utf-8")
+
+    with pytest.raises(ValueError, match="vacío"):
+        load_context_data(path, tmp_path, loader=lambda name: [])
+
+
+def test_build_dossiers_rejects_baseline_quiniela_mismatch(context_data, settings):
+    context_data.quiniela[0]["equipo_local_normalizado"] = "Otro Equipo"
+
+    with pytest.raises(ValueError, match="no coincide"):
+        build_dossiers(context_data, settings)

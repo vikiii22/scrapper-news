@@ -4,6 +4,7 @@ from dataclasses import replace
 import pytest
 
 from src.ai import pipeline
+from src.ai.client import LLMConnectionError
 
 
 def test_dry_run_builds_dossiers_without_client(
@@ -78,3 +79,50 @@ def test_pipeline_rejects_disabled_or_unconfigured(tmp_path, context_data, setti
             tmp_path / "data" / "processed",
             replace(settings, model=""),
         )
+
+
+def test_pipeline_rejects_empty_dossiers(
+    tmp_path, monkeypatch, context_data, settings
+):
+    monkeypatch.setattr(pipeline, "load_context_data", lambda *a, **k: context_data)
+    monkeypatch.setattr(pipeline, "build_dossiers", lambda *a, **k: [])
+
+    with pytest.raises(ValueError, match="baseline"):
+        pipeline.run_pipeline(
+            tmp_path / "baseline.json",
+            tmp_path / "app" / "api",
+            tmp_path / "data" / "processed",
+            settings,
+            dry_run=True,
+        )
+
+
+def test_pipeline_rejects_invalid_limit(tmp_path, context_data, settings):
+    with pytest.raises(ValueError, match="limit"):
+        pipeline.run_pipeline(
+            tmp_path / "baseline.json",
+            tmp_path / "app" / "api",
+            tmp_path / "data" / "processed",
+            settings,
+            limit=0,
+            dry_run=True,
+        )
+
+
+def test_pipeline_connection_error_writes_nothing(
+    tmp_path, monkeypatch, context_data, connection_error_client, settings
+):
+    monkeypatch.setattr(pipeline, "load_context_data", lambda *a, **k: context_data)
+
+    with pytest.raises(LLMConnectionError):
+        pipeline.run_pipeline(
+            tmp_path / "baseline.json",
+            tmp_path / "app" / "api",
+            tmp_path / "data" / "processed",
+            settings,
+            client=connection_error_client,
+            limit=2,
+        )
+
+    assert not (tmp_path / "app" / "api" / "predictions_ai.json").exists()
+    assert not (tmp_path / "data" / "processed" / "ai_jornada_report.json").exists()
