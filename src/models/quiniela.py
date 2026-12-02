@@ -7,6 +7,7 @@ from src.models.prediction import Prediction
 class QuinielaBet:
     prediction: Prediction
     bet: str # '1', 'X', '2'
+    match_number: int | None = None
 
 @dataclass
 class QuinielaTicket:

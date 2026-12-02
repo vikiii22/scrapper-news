@@ -22,6 +22,7 @@ except ImportError:
 from config.settings import PROCESSED_DATA_DIR, RAW_DATA_DIR, DATA_DIR
 from analysis.predictor import PredictionEngine
 from analysis.quiniela import QuinielaAnalyzer
+from ai.baseline import prediction_to_baseline_entry
 from models.match import MatchStatus, match_from_raw
 from scrapers.losilla_scraper import LosillaScraper
 
@@ -114,25 +115,7 @@ def main():
     output_data = []
     for bet in quiniela_ticket.bets:
         p = bet.prediction
-        match_data = {
-            "match_info": {
-                "home_team": p.match.home_team.name,
-                "away_team": p.match.away_team.name,
-                "date": p.match.date.isoformat(),
-            },
-            "prediction": p.recommended_bet,
-            "confidence": p.confidence,
-            "probabilities": {
-                "home": p.prob_home,
-                "draw": p.prob_draw,
-                "away": p.prob_away,
-            }
-        }
-        
-        # Incluir datos de Losilla si están disponibles en los factores
-        if p.factors and "losilla_data" in p.factors:
-            match_data["losilla_data"] = p.factors["losilla_data"]
-        
+        match_data = prediction_to_baseline_entry(p, bet.match_number)
         output_data.append(match_data)
 
     # Exportar en archivo estático para GitHub Pages ANTES de save_mongo_data

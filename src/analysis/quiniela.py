@@ -82,7 +82,8 @@ class QuinielaAnalyzer:
                 # Crear la apuesta
                 bet = QuinielaBet(
                     prediction=prediction,
-                    bet=prediction.recommended_bet
+                    bet=prediction.recommended_bet,
+                    match_number=match_number,
                 )
                 bets.append(bet)
             else:
