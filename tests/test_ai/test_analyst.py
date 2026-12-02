@@ -1,0 +1,45 @@
+"""Tests para los prompts y la ejecución de los analistas."""
+from src.ai.analyst import run_analyses
+from src.ai.prompts import build_analysis_messages
+
+
+def test_analysis_prompt_contains_constraints_and_dossier(dossier):
+    messages = build_analysis_messages(dossier)
+
+    system = messages[0]["content"]
+    assert "no inventes" in system.lower()
+    assert "±6" in system or "6.0" in system
+    assert dossier["match_id"] in messages[1]["content"]
+    assert "<dossier>" in messages[1]["content"]
+    assert "</dossier>" in messages[1]["content"]
+
+
+def test_run_analyses_preserves_order_and_validates(dossiers, fake_client, settings):
+    outcomes = run_analyses(dossiers, fake_client, settings)
+
+    assert [o.match_id for o in outcomes] == [d["match_id"] for d in dossiers]
+    assert all(o.result is not None for o in outcomes)
+    assert all(o.error is None for o in outcomes)
+    assert all(o.latency_ms >= 0 for o in outcomes)
+
+
+def test_run_analyses_marks_invalid_json_as_error(dossiers, bad_client, settings):
+    outcomes = run_analyses(dossiers, bad_client, settings)
+
+    assert outcomes[0].result is None
+    assert "invalid" in outcomes[0].error.lower()
+
+
+def test_run_analyses_marks_mismatched_match_id_as_error(
+    dossiers, wrong_id_client, settings
+):
+    outcomes = run_analyses(dossiers, wrong_id_client, settings)
+
+    assert outcomes[0].result is None
+    assert "match_id" in outcomes[0].error
+
+
+def test_run_analyses_respects_concurrency(dossiers, tracking_client, settings):
+    run_analyses(dossiers, tracking_client, settings)
+
+    assert tracking_client.max_concurrent <= settings.concurrency

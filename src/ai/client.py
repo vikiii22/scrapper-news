@@ -9,6 +9,10 @@ class LLMError(Exception):
     """Error controlado al hablar con el servidor LLM."""
 
 
+class LLMConnectionError(LLMError):
+    """El servidor no está disponible o rechazó la petición."""
+
+
 class LLMClient:
     """Cliente HTTP que pide respuestas JSON y reintenta fallos transitorios."""
 
@@ -51,7 +55,7 @@ class LLMClient:
                     timeout=self.settings.timeout_seconds,
                 )
             except (httpx.TimeoutException, httpx.HTTPError) as exc:
-                last_error = exc
+                last_error = LLMConnectionError(str(exc))
                 continue
 
             if response.status_code == 200:
@@ -75,11 +79,13 @@ class LLMClient:
                 continue
 
             if response.status_code == 429 or 500 <= response.status_code < 600:
-                last_error = LLMError(
+                last_error = LLMConnectionError(
                     f"HTTP {response.status_code}: {body[:200]}"
                 )
                 continue
 
-            raise LLMError(f"HTTP {response.status_code}: {body[:200]}")
+            raise LLMConnectionError(f"HTTP {response.status_code}: {body[:200]}")
 
-        raise LLMError(f"No se pudo obtener respuesta del LLM: {last_error}")
+        raise LLMConnectionError(
+            f"No se pudo obtener respuesta del LLM: {last_error}"
+        )

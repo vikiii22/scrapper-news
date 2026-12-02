@@ -1,4 +1,8 @@
 """Fixtures compartidos para los tests de la capa IA."""
+import json
+import threading
+import time
+
 import pytest
 
 from src.ai.settings import AISettings
@@ -167,3 +171,99 @@ def context_data(historical_matches):
         global_matches=[],
         league_by_team={"Home": "La Liga", "Away": "La Liga"},
     )
+
+
+def _analysis_payload(match_id):
+    return {
+        "match_id": match_id,
+        "recommended_sign": "1",
+        "confidence": 60,
+        "adjustments": {"1": 3.0, "X": -1.5, "2": -1.5},
+        "reasoning": "ok",
+        "key_factors": [],
+        "risks": [],
+        "data_gaps": [],
+    }
+
+
+def _dossier_from_prompt(user):
+    start = user.find("<dossier>") + len("<dossier>")
+    end = user.find("</dossier>")
+    return json.loads(user[start:end].strip())
+
+
+@pytest.fixture
+def dossier():
+    return {
+        "match_id": "q1",
+        "quiniela_number": 1,
+        "home_team": {"name": "Home"},
+        "away_team": {"name": "Away"},
+        "baseline": {
+            "probabilities": {"1": 50.0, "X": 30.0, "2": 20.0},
+            "recommended": "1",
+        },
+        "data_quality": {"score": 1.0},
+    }
+
+
+@pytest.fixture
+def dossiers(dossier):
+    return [dossier, {**dossier, "match_id": "q2", "quiniela_number": 2}]
+
+
+class FakeClient:
+    def chat_json(self, system, user):
+        dossier = _dossier_from_prompt(user)
+        return _analysis_payload(dossier["match_id"])
+
+
+class BadClient:
+    def chat_json(self, system, user):
+        return "not json"
+
+
+class WrongIdClient:
+    def chat_json(self, system, user):
+        return _analysis_payload("q99")
+
+
+class TrackingClient:
+    def __init__(self):
+        self.calls = 0
+        self.active = 0
+        self.max_concurrent = 0
+        self.lock = threading.Lock()
+
+    def chat_json(self, system, user):
+        with self.lock:
+            self.calls += 1
+            self.active += 1
+            self.max_concurrent = max(self.max_concurrent, self.active)
+        try:
+            time.sleep(0.01)
+            dossier = _dossier_from_prompt(user)
+            return _analysis_payload(dossier["match_id"])
+        finally:
+            with self.lock:
+                self.active -= 1
+
+
+@pytest.fixture
+def fake_client():
+    return FakeClient()
+
+
+@pytest.fixture
+def bad_client():
+    return BadClient()
+
+
+@pytest.fixture
+def wrong_id_client():
+    return WrongIdClient()
+
+
+@pytest.fixture
+def tracking_client():
+    return TrackingClient()
