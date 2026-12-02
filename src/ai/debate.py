@@ -59,6 +59,8 @@ def _build_debate_messages(
             "match_date": dossier.get("match_date"),
         },
         "tu_baseline": dossier.get("baseline"),
+        "home_bias_check": dossier.get("home_bias_check"),
+        "baseline_challenge": outcome.result.baseline_challenge,
         "digest": digest,
     }
     user_prompt = (

@@ -67,11 +67,17 @@ def test_debate_digest_excludes_own_match(dossiers, outcomes, settings):
     class CapturingClient:
         def chat_json(self, system, user):
             context = context_from_prompt(user)
-            seen[context["tu_analisis"]["match_id"]] = context["digest"]
+            seen[context["tu_analisis"]["match_id"]] = context
             return context["tu_analisis"]
 
     run_debate(dossiers, outcomes, CapturingClient(), settings)
 
-    assert seen["q1"]
-    assert all(item["match_id"] != "q1" for item in seen["q1"])
-    assert all(item["match_id"] != "q2" for item in seen["q2"])
+    assert seen["q1"]["digest"]
+    assert all(
+        item["match_id"] != "q1" for item in seen["q1"]["digest"]
+    )
+    assert all(
+        item["match_id"] != "q2" for item in seen["q2"]["digest"]
+    )
+    assert "home_bias_check" in seen["q1"]
+    assert "baseline_challenge" in seen["q1"]

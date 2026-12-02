@@ -13,6 +13,11 @@ def test_analysis_prompt_contains_constraints_and_dossier(dossier):
     assert "no inventes" in system.lower()
     assert "±6" in system or "6.0" in system
     assert '"recommended_sign": "1|X|2"' not in system
+    assert "home_bias_check" in system
+    assert "baseline_challenge" in system
+    assert "prior_knowledge" in system
+    assert "used_prior" in system
+    assert "home_bias_assessment" in system
     assert dossier["match_id"] in messages[1]["content"]
     assert "<dossier>" in messages[1]["content"]
     assert "</dossier>" in messages[1]["content"]
@@ -72,3 +77,22 @@ def test_run_analyses_propagates_connection_error(
 ):
     with pytest.raises(LLMConnectionError):
         run_analyses(dossiers, connection_error_client, settings)
+
+
+def test_run_analyses_degrades_invalid_home_bias_fields(dossiers, settings):
+    class InvalidAuditClient:
+        def chat_json(self, system, user):
+            return {
+                "match_id": dossiers[0]["match_id"],
+                "recommended_sign": "1",
+                "confidence": 60,
+                "adjustments": {"1": 3.0, "X": -1.5, "2": -1.5},
+                "reasoning": "ok",
+                "home_bias_assessment": "suspected",
+                "baseline_challenge": "",
+            }
+
+    outcomes = run_analyses(dossiers[:1], InvalidAuditClient(), settings)
+
+    assert outcomes[0].result is None
+    assert "baseline_challenge" in outcomes[0].error
