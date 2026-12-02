@@ -201,6 +201,38 @@ def test_home_bias_check_marks_short_samples():
     assert check["sample_ok"] is False
 
 
+def test_home_bias_check_low_without_venue_samples():
+    check = home_bias_check(
+        {"probabilities": {"1": 40.0, "X": 32.0, "2": 28.0}},
+        {"points_per_match": 0.0, "matches_analyzed": 0},
+        {"points_per_match": 0.0, "matches_analyzed": 0},
+    )
+
+    assert check["risk"] == "low"
+    assert check["away_ppp"] == 0.0
+
+
+def test_home_bias_check_low_when_home_has_no_venue_sample():
+    check = home_bias_check(
+        {"probabilities": {"1": 40.0, "X": 32.0, "2": 28.0}},
+        {"points_per_match": 0.0, "matches_analyzed": 0},
+        {"points_per_match": 2.0, "matches_analyzed": 5},
+    )
+
+    assert check["risk"] == "low"
+
+
+def test_home_bias_check_low_without_baseline_probabilities():
+    check = home_bias_check(
+        {"probabilities": {"1": 0.0, "X": 0.0, "2": 0.0}},
+        {"points_per_match": 1.0, "matches_analyzed": 5},
+        {"points_per_match": 2.0, "matches_analyzed": 5},
+    )
+
+    assert check["risk"] == "low"
+    assert check["baseline_home_favored"] is False
+
+
 def test_build_dossiers_includes_home_bias_check(context_data, settings):
     dossier = build_dossiers(context_data, settings)[0]
 

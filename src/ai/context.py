@@ -462,9 +462,12 @@ def home_bias_check(
     home_sample = int(home_venue_form.get("matches_analyzed", 0))
     away_sample = int(away_venue_form.get("matches_analyzed", 0))
 
-    home_favored = p1 >= px and p1 >= p2
+    home_favored = (
+        (p1 + px + p2) > 0 and p1 >= px and p1 >= p2
+    )
     gap = p1 - max(px, p2)
-    away_resistant = away_ppp >= home_ppp
+    has_venue_data = home_sample > 0 and away_sample > 0
+    away_resistant = has_venue_data and away_ppp >= home_ppp
 
     if home_favored and away_resistant and gap <= 10:
         risk = "high"
@@ -474,11 +477,19 @@ def home_bias_check(
         risk = "low"
 
     sample_ok = min(home_sample, away_sample) >= 5
-    reason = (
-        f"Baseline {'favorece' if home_favored else 'no favorece'} al local "
-        f"(gap {gap:.1f}); local {home_ppp:.2f} PPG en casa vs visitante "
-        f"{away_ppp:.2f} PPG fuera; muestra {home_sample}/{away_sample}."
-    )
+    if (p1 + px + p2) <= 0:
+        reason = "Sin probabilidades de baseline; no se puede evaluar el sesgo local."
+    elif not has_venue_data:
+        reason = (
+            "Sin muestra de venue para ambos equipos; "
+            "no se puede evaluar el rendimiento fuera."
+        )
+    else:
+        reason = (
+            f"Baseline {'favorece' if home_favored else 'no favorece'} al local "
+            f"(gap {gap:.1f}); local {home_ppp:.2f} PPG en casa vs visitante "
+            f"{away_ppp:.2f} PPG fuera; muestra {home_sample}/{away_sample}."
+        )
 
     return {
         "baseline_home_favored": home_favored,
