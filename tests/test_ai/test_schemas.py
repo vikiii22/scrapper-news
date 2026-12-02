@@ -1,0 +1,60 @@
+"""Tests para los esquemas de la capa IA."""
+import pytest
+from pydantic import ValidationError
+
+from src.ai.schemas import AnalysisOutcome, AnalysisResult, FinalPrediction
+
+
+def _valid_payload():
+    return {
+        "match_id": "q1",
+        "recommended_sign": "1",
+        "confidence": 62,
+        "adjustments": {"1": 3.0, "X": -1.5, "2": -1.5},
+        "reasoning": "ok",
+        "key_factors": [],
+        "risks": [],
+        "data_gaps": [],
+    }
+
+
+def test_analysis_result_accepts_aliases_and_rejects_bad_sign():
+    result = AnalysisResult.model_validate(_valid_payload())
+
+    assert result.adjustments.one == 3.0
+    assert result.adjustments.model_dump(by_alias=True)["X"] == -1.5
+
+    with pytest.raises(ValidationError):
+        AnalysisResult.model_validate(
+            {**result.model_dump(by_alias=True), "recommended_sign": "3"}
+        )
+
+
+def test_analysis_result_rejects_out_of_range_confidence_and_extra_fields():
+    with pytest.raises(ValidationError):
+        AnalysisResult.model_validate({**_valid_payload(), "confidence": 101})
+
+    with pytest.raises(ValidationError):
+        AnalysisResult.model_validate({**_valid_payload(), "unexpected": True})
+
+
+def test_analysis_outcome_defaults():
+    outcome = AnalysisOutcome(match_id="q1")
+
+    assert outcome.result is None
+    assert outcome.error is None
+    assert outcome.latency_ms == 0
+    assert outcome.sign_changed is False
+
+
+def test_final_prediction_shape():
+    final = FinalPrediction(
+        match_id="q1",
+        probabilities={"1": 50.0, "X": 30.0, "2": 20.0},
+        prediction="1",
+        confidence=50.0,
+        ai_status="applied",
+        adjustment_applied={"1": 0.0, "X": 0.0, "2": 0.0},
+    )
+
+    assert final.flags == []
