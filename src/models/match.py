@@ -39,3 +39,22 @@ class Match:
         elif self.home_score < self.away_score:
             return "2"
         return "X"
+
+
+def match_from_raw(raw: dict, status: MatchStatus = MatchStatus.SCHEDULED) -> Match:
+    """Crea un ``Match`` desde un diccionario raw del scraping.
+
+    El llamador decide el estado: ``FINISHED`` para histórico y
+    ``SCHEDULED`` para el partido objetivo. No se interpreta el estado
+    que venga en ``raw``.
+    """
+    return Match(
+        id=raw["id"],
+        home_team=Team(id=raw["home_team_id"], name=raw["home_team_name"]),
+        away_team=Team(id=raw["away_team_id"], name=raw["away_team_name"]),
+        date=datetime.fromisoformat(raw["date"]),
+        league=raw.get("league", "Unknown"),
+        status=status,
+        home_score=raw.get("home_score"),
+        away_score=raw.get("away_score"),
+    )

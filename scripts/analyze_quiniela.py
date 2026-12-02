@@ -22,9 +22,8 @@ except ImportError:
 from config.settings import PROCESSED_DATA_DIR, RAW_DATA_DIR, DATA_DIR
 from analysis.predictor import PredictionEngine
 from analysis.quiniela import QuinielaAnalyzer
-from models.match import Match, Team
+from models.match import MatchStatus, match_from_raw
 from scrapers.losilla_scraper import LosillaScraper
-from datetime import datetime
 
 def load_data(collection_name):
     """Carga datos de Mongo o de archivo local JSON."""
@@ -68,15 +67,7 @@ def main():
     for m in historical_matches_raw:
         try:
             historical_matches.append(
-                Match(
-                    id=m['id'],
-                    home_team=Team(id=m['home_team_id'], name=m['home_team_name']),
-                    away_team=Team(id=m['away_team_id'], name=m['away_team_name']),
-                    date=datetime.fromisoformat(m['date']),
-                    league=m.get('league', 'Unknown'),
-                    home_score=m.get('home_score'),
-                    away_score=m.get('away_score')
-                )
+                match_from_raw(m, status=MatchStatus.FINISHED)
             )
         except (KeyError, TypeError):
             continue # Ignorar partidos con datos incompletos

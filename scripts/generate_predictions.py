@@ -12,7 +12,7 @@ from config.settings import PROCESSED_DATA_DIR, RAW_DATA_DIR
 from utils.mongo_loader import load_mongo_data, save_mongo_data
 from utils.normalizers import remove_accents
 from analysis.predictor import PredictionEngine
-from models.match import Match, Team
+from models.match import Match, MatchStatus, Team, match_from_raw
 from models.player import Player
 from scrapers.weather_api import WeatherClient
 from scrapers.sofascore import SofascoreScraper
@@ -83,15 +83,7 @@ def main():
     for m in historical_matches_raw:
         try:
             historical_matches.append(
-                Match(
-                    id=m['id'],
-                    home_team=Team(id=m['home_team_id'], name=m['home_team_name']),
-                    away_team=Team(id=m['away_team_id'], name=m['away_team_name']),
-                    date=datetime.fromisoformat(m['date']),
-                    league=m.get('league', 'Unknown'),
-                    home_score=m.get('home_score'),
-                    away_score=m.get('away_score')
-                )
+                match_from_raw(m, status=MatchStatus.FINISHED)
             )
         except (KeyError, TypeError):
             continue
