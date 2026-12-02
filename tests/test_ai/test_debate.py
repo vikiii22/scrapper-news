@@ -1,4 +1,6 @@
 """Tests para la ronda de contraste entre analistas."""
+import json
+
 from src.ai.debate import build_digest, run_debate
 from src.ai.schemas import AnalysisOutcome, AnalysisResult
 
@@ -52,3 +54,24 @@ def test_debate_disabled_makes_no_calls(
     run_debate(dossiers, outcomes, tracking_client, settings_no_debate)
 
     assert tracking_client.calls == 0
+
+
+def test_debate_digest_excludes_own_match(dossiers, outcomes, settings):
+    seen = {}
+
+    def context_from_prompt(user):
+        start = user.find("<contexto>") + len("<contexto>")
+        end = user.find("</contexto>")
+        return json.loads(user[start:end].strip())
+
+    class CapturingClient:
+        def chat_json(self, system, user):
+            context = context_from_prompt(user)
+            seen[context["tu_analisis"]["match_id"]] = context["digest"]
+            return context["tu_analisis"]
+
+    run_debate(dossiers, outcomes, CapturingClient(), settings)
+
+    assert seen["q1"]
+    assert all(item["match_id"] != "q1" for item in seen["q1"])
+    assert all(item["match_id"] != "q2" for item in seen["q2"])

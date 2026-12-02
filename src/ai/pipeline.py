@@ -118,6 +118,13 @@ def main(argv=None) -> int:
         overrides["concurrency"] = args.concurrency
 
     try:
+        try:
+            from dotenv import load_dotenv
+        except ImportError:
+            pass
+        else:
+            load_dotenv()
+
         settings = AISettings.from_env()
         if overrides:
             settings = replace(settings, **overrides)

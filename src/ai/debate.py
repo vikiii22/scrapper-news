@@ -114,8 +114,11 @@ def run_debate(
     by_match_id = {dossier["match_id"]: dossier for dossier in dossiers}
 
     def revise(outcome: AnalysisOutcome) -> AnalysisOutcome:
+        others = [
+            item for item in digest if item["match_id"] != outcome.match_id
+        ]
         return _revise_one(
-            by_match_id.get(outcome.match_id, {}), outcome, digest, client
+            by_match_id.get(outcome.match_id, {}), outcome, others, client
         )
 
     with ThreadPoolExecutor(max_workers=settings.concurrency) as executor:
