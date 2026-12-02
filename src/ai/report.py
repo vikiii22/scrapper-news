@@ -37,6 +37,17 @@ def build_match_record(dossier: dict, outcome, final, original_outcome=None) -> 
         "data_quality": dossier.get("data_quality"),
         "flags": final.flags,
         "ai_status": final.ai_status,
+        "home_bias_check": dossier.get("home_bias_check"),
+        "home_bias_assessment": (
+            original_result.home_bias_assessment if original_result else None
+        ),
+        "baseline_challenge": (
+            original_result.baseline_challenge if original_result else None
+        ),
+        "used_prior": original_result.used_prior if original_result else None,
+        "prior_knowledge": (
+            original_result.prior_knowledge if original_result else None
+        ),
     }
 
 
@@ -58,6 +69,11 @@ def _match_summary(dossier: dict, outcome, final, original_outcome=None) -> dict
         "flags": final.flags,
         "data_quality": (dossier.get("data_quality") or {}).get("score"),
         "error": outcome.error,
+        "home_bias_risk": (dossier.get("home_bias_check") or {}).get("risk"),
+        "home_bias_assessment": (
+            original.home_bias_assessment if original else None
+        ),
+        "used_prior": original.used_prior if original else None,
     }
 
 
@@ -88,6 +104,22 @@ def build_report(
     for dossier in dossiers:
         for warning in (dossier.get("data_quality") or {}).get("warnings", []):
             warnings.append(f"{dossier.get('match_id')}: {warning}")
+
+    for dossier in dossiers:
+        original = originals_by_match.get(dossier.get("match_id"))
+        sample_ok = (
+            dossier.get("home_bias_check") or {}
+        ).get("sample_ok", False)
+        if (
+            dossier.get("match_id")
+            and original is not None
+            and original.result is not None
+            and original.result.used_prior
+            and sample_ok
+        ):
+            warnings.append(
+                f"{dossier['match_id']}: prior_knowledge usado con muestra suficiente"
+            )
 
     for dossier, outcome in zip(dossiers, outcomes):
         final = finals_by_match.get(outcome.match_id)
