@@ -71,6 +71,63 @@ Si solo quieres actualizar las bases de datos (clasificaciones, resultados hist�
 python main.py scrape
 ```
 
+## 🧠 Capa de analistas IA local
+
+La capa IA es una **segunda opinión acotada**: no calcula el 1X2 desde cero ni sustituye al motor determinista. Quince analistas (uno por partido) proponen ajustes de probabilidad, contrastan una vez entre ellos y un agregador determinista decide los números finales. Si la IA falla o no hay modelo, el motor sigue siendo la referencia.
+
+### Instalación de Ollama
+
+1. Instala [Ollama para Windows](https://ollama.com/download) (o el equivalente de tu sistema).
+2. Descarga un modelo pequeño en cuantización Q4. Empieza por un 8B si tienes poca VRAM:
+   ```bash
+   ollama pull qwen2.5:8b-instruct-q4_K_M
+   ```
+   Con una RTX 3060 de 12 GB se puede probar también un 12B/14B Q4_K_M.
+3. Configura el contexto y el paralelismo del servidor antes de arrancarlo:
+   ```bash
+   set OLLAMA_CONTEXT_LENGTH=4096
+   set OLLAMA_NUM_PARALLEL=3
+   set OLLAMA_MAX_LOADED_MODELS=1
+   ```
+
+### Variables de entorno
+
+Copia `.env.example` a `.env` y rellena `LLM_MODEL` con el nombre exacto del modelo descargado. Los límites (`AI_WEIGHT`, `AI_ADJUSTMENT_LIMIT`, `AI_MAX_DEVIATION`, `AI_MIN_DATA_QUALITY`) tienen defaults seguros; no hace falta tocarlos para la primera prueba.
+
+### Uso
+
+```bash
+# 1. Genera el baseline de la app (incluye el número de partido de quiniela)
+python main.py analyze
+
+# 2. Ejecuta la capa IA sobre ese baseline
+python main.py analyze-ai
+
+# Inspecciona los dossiers sin llamar al modelo
+python main.py analyze-ai --dry-run --limit 3
+
+# Prueba corta con un modelo concreto
+python main.py analyze-ai --model qwen2.5:8b-instruct-q4_K_M --limit 3
+```
+
+Salidas (nunca se sobrescribe `app/api/predictions.json`):
+
+- `app/api/predictions_ai.json`
+- `data/processed/upcoming_match_predictions_ai.json`
+- `data/processed/ai_jornada_report.json` (contadores, discrepancias, avisos y tiempos)
+
+### Límites y validación
+
+- Cada analista propone como máximo `±6` puntos por signo y la suma debe ser cero.
+- El agregador aplica un peso `AI_WEIGHT` y un tope de desviación `±8` respecto al baseline.
+- Si el contraste cambia el signo, el ajuste se aplica con peso `×0.6` y se reporta como discrepancia.
+- Los partidos con calidad de datos insuficiente se marcan como `skipped`; los fallos de análisis como `failed`.
+- El backtest walk-forward (`python scripts/backtest_ai.py`) es solo un indicador: el histórico local es corto. La validación principal es **shadow mode**, comparando las predicciones guardadas con los resultados reales.
+
+### Nota sobre resultados
+
+El fix de `MatchStatus.FINISHED` hace que el Poisson use partidos históricos reales. Por eso los números de la app pueden cambiar respecto a versiones anteriores; no es un cambio de pesos, sino una corrección del conteo.
+
 ## ⚙️ Configuración
 
 Puedes ajustar los pesos de los factores en `src/config/settings.py`:
