@@ -1,10 +1,13 @@
 """Fixtures compartidos para los tests de la capa IA."""
 import json
+import re
 import threading
 import time
+from dataclasses import replace
 
 import pytest
 
+from src.ai.schemas import AnalysisOutcome, AnalysisResult
 from src.ai.settings import AISettings
 
 
@@ -212,6 +215,44 @@ def dossiers(dossier):
     return [dossier, {**dossier, "match_id": "q2", "quiniela_number": 2}]
 
 
+@pytest.fixture
+def outcome():
+    return AnalysisOutcome(
+        match_id="q1",
+        result=AnalysisResult(
+            match_id="q1",
+            recommended_sign="1",
+            confidence=60,
+            adjustments={"1": 3.0, "X": -1.5, "2": -1.5},
+            reasoning="ok",
+        ),
+        latency_ms=10,
+    )
+
+
+@pytest.fixture
+def outcomes(outcome):
+    return [
+        outcome,
+        AnalysisOutcome(
+            match_id="q2",
+            result=AnalysisResult(
+                match_id="q2",
+                recommended_sign="X",
+                confidence=55,
+                adjustments={"1": -1.0, "X": 2.0, "2": -1.0},
+                reasoning="ok",
+            ),
+            latency_ms=10,
+        ),
+    ]
+
+
+@pytest.fixture
+def settings_no_debate(settings):
+    return replace(settings, debate_rounds=0)
+
+
 class FakeClient:
     def chat_json(self, system, user):
         dossier = _dossier_from_prompt(user)
@@ -249,6 +290,23 @@ class TrackingClient:
                 self.active -= 1
 
 
+class RevisingClient:
+    def chat_json(self, system, user):
+        match = re.search(r'"match_id":\s*"([^"]+)"', user)
+        match_id = match.group(1) if match else "q1"
+        return {
+            "match_id": match_id,
+            "recommended_sign": "X",
+            "confidence": 55,
+            "adjustments": {"1": -2.0, "X": 3.0, "2": -1.0},
+            "reasoning": "revisado",
+            "key_factors": [],
+            "risks": [],
+            "data_gaps": [],
+            "revised": True,
+        }
+
+
 @pytest.fixture
 def fake_client():
     return FakeClient()
@@ -267,3 +325,8 @@ def wrong_id_client():
 @pytest.fixture
 def tracking_client():
     return TrackingClient()
+
+
+@pytest.fixture
+def revising_client():
+    return RevisingClient()
