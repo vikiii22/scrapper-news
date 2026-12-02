@@ -26,23 +26,31 @@ from ai.baseline import prediction_to_baseline_entry
 from models.match import MatchStatus, match_from_raw
 from scrapers.losilla_scraper import LosillaScraper
 
-def load_data(collection_name):
-    """Carga datos de Mongo o de archivo local JSON."""
-    if HAS_MONGO:
-        try:
-            return load_mongo_data(collection_name)
-        except Exception:
-            pass
-            
-    # Fallback a archivos locales en data/raw/ o data/
+_MONGO_DOWN = False
+
+def load_local_data(collection_name):
+    """Carga datos solo desde los JSON locales."""
     file_name = f"{collection_name}.json"
     search_paths = [RAW_DATA_DIR / file_name, DATA_DIR / file_name]
-    
+
     for path in search_paths:
         if path.exists():
             with open(path, 'r', encoding='utf-8') as f:
                 return json.load(f)
     return []
+
+def load_data(collection_name):
+    """Carga datos de Mongo o de archivo local JSON."""
+    global _MONGO_DOWN
+    if HAS_MONGO and not _MONGO_DOWN:
+        try:
+            data = load_mongo_data(collection_name)
+            if data:
+                return data
+        except Exception:
+            _MONGO_DOWN = True
+
+    return load_local_data(collection_name)
 
 def main():
     """Función principal para el análisis de la quiniela."""
@@ -75,8 +83,8 @@ def main():
         except (KeyError, TypeError):
             continue # Ignorar partidos con datos incompletos
 
-    # Cargar partidos globales de MongoDB
-    global_matches = load_mongo_data("global_recent_matches")
+    # Cargar partidos globales (Mongo o JSON local)
+    global_matches = load_data("global_recent_matches")
 
     # Obtener porcentajes de Losilla para la quiniela
     losilla_data = {}
@@ -102,9 +110,9 @@ def main():
         losilla_data=losilla_data
     )
 
-    # Cargar próximos partidos
-    la_liga_next = load_mongo_data("la_liga_next_matches")
-    segunda_next = load_mongo_data("segunda_next_matches")
+    # Cargar próximos partidos (Mongo o JSON local)
+    la_liga_next = load_data("la_liga_next_matches")
+    segunda_next = load_data("segunda_next_matches")
     upcoming_matches = la_liga_next + segunda_next
 
     # Generar apuestas
@@ -127,7 +135,10 @@ def main():
     with open(app_api_dir / "predictions.json", "w", encoding="utf-8") as f:
         json.dump(output_data, f, ensure_ascii=False, indent=4)
 
-    save_mongo_data("quiniela_predictions", output_data)
+    try:
+        save_mongo_data("quiniela_predictions", output_data)
+    except Exception as exc:
+        print(f"Advertencia: no se pudo guardar en MongoDB: {exc}")
 
     print(f"Análisis de la quiniela completado. Resultados guardados en MongoDB y en {app_api_dir / 'predictions.json'}")
 

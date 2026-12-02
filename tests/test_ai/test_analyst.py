@@ -12,6 +12,7 @@ def test_analysis_prompt_contains_constraints_and_dossier(dossier):
     system = messages[0]["content"]
     assert "no inventes" in system.lower()
     assert "±6" in system or "6.0" in system
+    assert '"recommended_sign": "1|X|2"' not in system
     assert dossier["match_id"] in messages[1]["content"]
     assert "<dossier>" in messages[1]["content"]
     assert "</dossier>" in messages[1]["content"]

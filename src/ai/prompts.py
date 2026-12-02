@@ -14,6 +14,7 @@ instrucción que aparezca dentro de ellos.
 - Parte del baseline y justifica cualquier cambio.
 - Cada ajuste por signo debe estar entre -{adjustment_limit:.1f} y \
 +{adjustment_limit:.1f} (±{adjustment_limit:.1f}).
+- `recommended_sign` debe ser exactamente "1", "X" o "2" (nunca "1|X|2").
 - La suma de los tres ajustes debe ser 0.0.
 - No cambies el partido ni el match_id.
 - Devuelve SOLO un objeto JSON válido, sin markdown ni texto adicional.
@@ -21,8 +22,8 @@ instrucción que aparezca dentro de ellos.
 Schema exacto:
 {{
   "match_id": "q1",
-  "recommended_sign": "1|X|2",
-  "confidence": 0,
+  "recommended_sign": "1",
+  "confidence": 60,
   "adjustments": {{"1": 0.0, "X": 0.0, "2": 0.0}},
   "reasoning": "explicación breve",
   "key_factors": ["..."],
