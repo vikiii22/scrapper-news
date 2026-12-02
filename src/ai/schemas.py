@@ -2,7 +2,7 @@
 from dataclasses import dataclass, field
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
 class Adjustments(BaseModel):
@@ -29,6 +29,29 @@ class AnalysisResult(BaseModel):
     risks: list[str] = Field(default_factory=list, max_length=5)
     data_gaps: list[str] = Field(default_factory=list, max_length=5)
     revised: bool = False
+    home_bias_assessment: Literal[
+        "justified", "suspected", "not_applicable"
+    ] = "not_applicable"
+    baseline_challenge: str = Field(default="", max_length=500)
+    data_evidence: list[str] = Field(default_factory=list, max_length=5)
+    prior_knowledge: list[str] = Field(default_factory=list, max_length=3)
+    used_prior: bool = False
+
+    @model_validator(mode="after")
+    def _validate_home_bias_audit(self) -> "AnalysisResult":
+        if (
+            self.home_bias_assessment == "suspected"
+            and not self.baseline_challenge.strip()
+        ):
+            raise ValueError(
+                "baseline_challenge es obligatorio si "
+                "home_bias_assessment='suspected'"
+            )
+        if self.used_prior and not self.prior_knowledge:
+            raise ValueError(
+                "prior_knowledge es obligatorio si used_prior=True"
+            )
+        return self
 
 
 @dataclass
