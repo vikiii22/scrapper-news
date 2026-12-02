@@ -1,0 +1,29 @@
+"""Tests del informe de jornada y de la escritura de salidas."""
+import json
+
+from src.ai.report import build_report, write_outputs
+
+
+def test_report_counts_statuses_and_discrepancies(finals, outcomes, dossiers, settings):
+    report = build_report(45, settings, outcomes, finals, dossiers, elapsed_seconds=12.5)
+
+    assert report["matches_total"] == len(finals)
+    assert report["applied"] + report["skipped"] + report["failed"] == len(finals)
+    assert report["model"] == settings.model
+    assert "discrepancies" in report
+
+
+def test_write_outputs_does_not_overwrite_baseline(tmp_path, records, report):
+    app_api = tmp_path / "app" / "api"
+    processed = tmp_path / "data" / "processed"
+    app_api.mkdir(parents=True)
+    baseline = app_api / "predictions.json"
+    baseline.write_text('{"keep": true}', encoding="utf-8")
+
+    paths = write_outputs(records, report, app_api, processed)
+
+    assert baseline.read_text(encoding="utf-8") == '{"keep": true}'
+    assert paths[0].name == "predictions_ai.json"
+    assert paths[1].name == "upcoming_match_predictions_ai.json"
+    assert paths[2].name == "ai_jornada_report.json"
+    assert json.loads(paths[0].read_text(encoding="utf-8"))

@@ -307,6 +307,32 @@ def settings_no_debate(settings):
     return replace(settings, debate_rounds=0)
 
 
+@pytest.fixture
+def finals(outcomes, baseline, quality, settings):
+    from src.ai.aggregator import aggregate
+
+    return [aggregate(baseline, outcome, quality, settings) for outcome in outcomes]
+
+
+@pytest.fixture
+def records(dossiers, outcomes, finals):
+    from src.ai.report import build_match_record
+
+    return [
+        build_match_record(dossier, outcome, final)
+        for dossier, outcome, final in zip(dossiers, outcomes, finals)
+    ]
+
+
+@pytest.fixture
+def report(dossiers, outcomes, finals, settings):
+    from src.ai.report import build_report
+
+    return build_report(
+        45, settings, outcomes, finals, dossiers, elapsed_seconds=12.5
+    )
+
+
 class FakeClient:
     def chat_json(self, system, user):
         dossier = _dossier_from_prompt(user)
