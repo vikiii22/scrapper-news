@@ -14,6 +14,13 @@ class Adjustments(BaseModel):
     draw: float = Field(alias="X")
     two: float = Field(alias="2")
 
+    @model_validator(mode="after")
+    def _require_zero_sum(self) -> "Adjustments":
+        total = self.one + self.draw + self.two
+        if abs(total) > 0.01:
+            raise ValueError("La suma de los ajustes debe ser 0.0")
+        return self
+
 
 class AnalysisResult(BaseModel):
     """Salida validada de un analista para un partido."""
@@ -50,6 +57,27 @@ class AnalysisResult(BaseModel):
         if self.used_prior and not self.prior_knowledge:
             raise ValueError(
                 "prior_knowledge es obligatorio si used_prior=True"
+            )
+        if self.prior_knowledge and not self.used_prior:
+            raise ValueError(
+                "used_prior debe ser True si prior_knowledge no está vacío"
+            )
+        if self.baseline_challenge.strip() and not self.data_evidence:
+            raise ValueError(
+                "data_evidence es obligatorio si baseline_challenge no está vacío"
+            )
+        values = {
+            "1": self.adjustments.one,
+            "X": self.adjustments.draw,
+            "2": self.adjustments.two,
+        }
+        recommended = values[self.recommended_sign]
+        others = [
+            value for sign, value in values.items() if sign != self.recommended_sign
+        ]
+        if recommended < max(others):
+            raise ValueError(
+                "El ajuste del signo recomendado debe ser el mayor o estar empatado"
             )
         return self
 

@@ -18,6 +18,10 @@ def test_analysis_prompt_contains_constraints_and_dossier(dossier):
     assert "prior_knowledge" in system
     assert "used_prior" in system
     assert "home_bias_assessment" in system
+    assert "No copies los valores de ejemplo" in system
+    assert "Elche" not in system
+    assert "no uses \"high\"/\"medium\"" in system
+    assert "Responde siempre en español" in system
     assert dossier["match_id"] in messages[1]["content"]
     assert "<dossier>" in messages[1]["content"]
     assert "</dossier>" in messages[1]["content"]
@@ -70,6 +74,15 @@ def test_run_analyses_repairs_invalid_json_once(
 
     assert outcomes[0].result is not None
     assert repair_client.calls == 2
+
+
+def test_run_analyses_repairs_schema_validation_once(
+    dossiers, schema_repair_client, settings
+):
+    outcomes = run_analyses(dossiers[:1], schema_repair_client, settings)
+
+    assert outcomes[0].result is not None
+    assert schema_repair_client.calls == 2
 
 
 def test_run_analyses_propagates_connection_error(

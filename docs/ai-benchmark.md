@@ -60,6 +60,33 @@ schema. El modelo copió literalmente `"1|X|2"` y los tres análisis fallaron la
 validación. Se cambió el ejemplo a `"1"` y se añadió una regla explícita:
 `recommended_sign` debe ser exactamente `"1"`, `"X"` o `"2"`.
 
+## Contraste de sesgo local
+
+La prueba con `home_bias_check` revisa que, cuando el baseline favorece al
+local y el visitante rinde mejor fuera, el informe incluya
+`baseline_challenge` y `home_bias_assessment`. Si la muestra es <5, el modelo
+puede usar `prior_knowledge`, siempre marcado como conocimiento general.
+
+Resultado de la prueba con `qwen2.5:7b-instruct-q4_K_M` (jornada 46, 3 partidos):
+
+- 2/3 análisis aplicados; 1 fallido por incoherencia entre `recommended_sign`
+  y `adjustments`.
+- Los tres dossiers detectaron el bloque `home_bias_check` (riesgo `high`,
+  `medium` y `low`).
+- El modelo rellenó `data_evidence` con evidencias del dossier y dejó
+  `prior_knowledge` vacío en esta muestra.
+- El primer intento copió valores literales del schema de ejemplo
+  (`away_ppp 2.0`, `Elche compite bien fuera`); se corrigió el prompt para
+  usar placeholders vacíos y prohibir explícitamente copiarlos.
+- Se añadieron validadores estrictos: suma de ajustes 0, el ajuste del signo
+  recomendado debe ser el mayor, `data_evidence` obligatorio si hay
+  `baseline_challenge`, y coherencia entre `prior_knowledge` y `used_prior`.
+  Un análisis incoherente se marca `failed` y no se aplica.
+
+Para reducir el fallido restante: probar un 12B/14B Q4_K_M o permitir una
+segunda reparación de schema. No relajar los validadores sin medir el efecto:
+el objetivo es que el ajuste aplicado sea lógico, no solo que el JSON valide.
+
 ## Decisión
 
 - Mantener `qwen2.5:7b-instruct-q4_K_M` y `LLM_CONCURRENCY=3` para la Fase 1.

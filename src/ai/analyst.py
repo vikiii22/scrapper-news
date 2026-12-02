@@ -2,6 +2,8 @@
 from concurrent.futures import ThreadPoolExecutor
 import time
 
+from pydantic import ValidationError
+
 from .client import LLMConnectionError, LLMTimeoutError, request_json
 from .prompts import build_analysis_messages
 from .schemas import AnalysisOutcome, AnalysisResult
@@ -17,7 +19,19 @@ def _analyze_one(dossier: dict, client, settings) -> AnalysisOutcome:
         payload = request_json(
             client, messages[0]["content"], messages[1]["content"]
         )
-        result = AnalysisResult.model_validate(payload)
+        try:
+            result = AnalysisResult.model_validate(payload)
+        except ValidationError as exc:
+            repair_user = (
+                f"{messages[1]['content']}\n\n---\n"
+                f"Tu JSON no pasó la validación: {exc}. "
+                "Corrige los campos indicados y devuelve SOLO el objeto JSON "
+                "completo, sin markdown ni texto adicional."
+            )
+            payload = client.chat_json(
+                messages[0]["content"], repair_user
+            )
+            result = AnalysisResult.model_validate(payload)
         if result.match_id != match_id:
             raise ValueError(
                 f"match_id mismatch: {result.match_id} != {match_id}"

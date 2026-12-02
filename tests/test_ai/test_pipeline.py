@@ -126,3 +126,23 @@ def test_pipeline_connection_error_writes_nothing(
 
     assert not (tmp_path / "app" / "api" / "predictions_ai.json").exists()
     assert not (tmp_path / "data" / "processed" / "ai_jornada_report.json").exists()
+
+
+def test_pipeline_record_includes_home_bias_audit(
+    tmp_path, monkeypatch, context_data, fake_client, settings
+):
+    monkeypatch.setattr(pipeline, "load_context_data", lambda *a, **k: context_data)
+
+    result = pipeline.run_pipeline(
+        tmp_path / "baseline.json",
+        tmp_path / "app" / "api",
+        tmp_path / "data" / "processed",
+        settings,
+        client=fake_client,
+        limit=1,
+    )
+
+    record = result["records"][0]
+    assert "home_bias_check" in record
+    assert record["home_bias_check"]["risk"] in {"low", "medium", "high"}
+    assert record["home_bias_assessment"] == "justified"

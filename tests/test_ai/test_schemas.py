@@ -2,7 +2,7 @@
 import pytest
 from pydantic import ValidationError
 
-from src.ai.schemas import AnalysisOutcome, AnalysisResult, FinalPrediction
+from src.ai.schemas import Adjustments, AnalysisOutcome, AnalysisResult, FinalPrediction
 
 
 def _valid_payload():
@@ -101,6 +101,60 @@ def test_analysis_result_requires_prior_when_used_prior():
             reasoning="ok",
             used_prior=True,
             prior_knowledge=[],
+        )
+
+
+def test_analysis_result_requires_used_prior_when_prior_present():
+    with pytest.raises(ValidationError):
+        AnalysisResult(
+            match_id="q1",
+            recommended_sign="1",
+            confidence=60,
+            adjustments={"1": 3.0, "X": -1.5, "2": -1.5},
+            reasoning="ok",
+            used_prior=False,
+            prior_knowledge=["Elche compite fuera"],
+        )
+
+
+def test_analysis_result_requires_evidence_when_challenge_present():
+    with pytest.raises(ValidationError):
+        AnalysisResult(
+            match_id="q1",
+            recommended_sign="1",
+            confidence=60,
+            adjustments={"1": 3.0, "X": -1.5, "2": -1.5},
+            reasoning="ok",
+            home_bias_assessment="suspected",
+            baseline_challenge="El visitante rinde mejor fuera.",
+            data_evidence=[],
+        )
+
+
+def test_adjustments_require_zero_sum():
+    with pytest.raises(ValidationError):
+        Adjustments(one=1.0, draw=1.0, two=1.0)
+
+
+def test_analysis_result_rejects_recommended_sign_as_lowest_adjustment():
+    with pytest.raises(ValidationError):
+        AnalysisResult(
+            match_id="q1",
+            recommended_sign="2",
+            confidence=60,
+            adjustments={"1": 3.0, "X": 3.0, "2": -6.0},
+            reasoning="ok",
+        )
+
+
+def test_analysis_result_rejects_recommended_sign_not_highest():
+    with pytest.raises(ValidationError):
+        AnalysisResult(
+            match_id="q1",
+            recommended_sign="1",
+            confidence=60,
+            adjustments={"1": 0.0, "X": -3.0, "2": 3.0},
+            reasoning="ok",
         )
 
 

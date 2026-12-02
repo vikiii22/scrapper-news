@@ -241,6 +241,11 @@ def _analysis_payload(match_id):
         "key_factors": [],
         "risks": [],
         "data_gaps": [],
+        "home_bias_assessment": "justified",
+        "baseline_challenge": "El baseline está justificado por la forma local.",
+        "data_evidence": ["forma local"],
+        "prior_knowledge": [],
+        "used_prior": False,
     }
 
 
@@ -326,7 +331,7 @@ def changed_sign_outcome():
             match_id="q1",
             recommended_sign="X",
             confidence=60,
-            adjustments={"1": 3.0, "X": -1.5, "2": -1.5},
+            adjustments={"1": -1.5, "X": 3.0, "2": -1.5},
             reasoning="cambio de signo",
             revised=True,
         ),
@@ -429,6 +434,23 @@ class RepairClient:
         return _analysis_payload(dossier["match_id"])
 
 
+class SchemaRepairClient:
+    def __init__(self):
+        self.calls = 0
+        self.lock = threading.Lock()
+
+    def chat_json(self, system, user):
+        with self.lock:
+            self.calls += 1
+            call_number = self.calls
+        if call_number == 1:
+            payload = _analysis_payload("q1")
+            payload["adjustments"] = {"1": 0.0, "X": 0.0, "2": -6.0}
+            return payload
+        dossier = _dossier_from_prompt(user)
+        return _analysis_payload(dossier["match_id"])
+
+
 class TrackingClient:
     def __init__(self):
         self.calls = 0
@@ -495,6 +517,11 @@ def connection_error_client():
 @pytest.fixture
 def repair_client():
     return RepairClient()
+
+
+@pytest.fixture
+def schema_repair_client():
+    return SchemaRepairClient()
 
 
 @pytest.fixture

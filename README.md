@@ -134,6 +134,7 @@ Salidas (nunca se sobrescribe `app/api/predictions.json`):
 - El agregador aplica un peso `AI_WEIGHT` y un tope de desviación `±8` respecto al baseline.
 - Si el contraste cambia el signo, el ajuste se aplica con peso `×0.6` y se reporta como discrepancia.
 - Los partidos con calidad de datos insuficiente se marcan como `skipped`; los fallos de análisis como `failed`.
+- El analista contrasta el sesgo local con el split del visitante fuera (`home_bias_check`) y separa `data_evidence` de `prior_knowledge`.
 - El backtest walk-forward (`python scripts/backtest_ai.py`) es solo un indicador: el histórico local es corto. La validación principal es **shadow mode**, comparando las predicciones guardadas con los resultados reales.
 
 ### Nota sobre resultados
