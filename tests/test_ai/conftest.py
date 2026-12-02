@@ -216,6 +216,25 @@ def dossiers(dossier):
 
 
 @pytest.fixture
+def baseline():
+    return {
+        "probabilities": {"1": 50.0, "X": 30.0, "2": 20.0},
+        "recommended": "1",
+        "confidence": 48.2,
+    }
+
+
+@pytest.fixture
+def quality():
+    return {"score": 1.0}
+
+
+@pytest.fixture
+def low_quality():
+    return {"score": 0.2}
+
+
+@pytest.fixture
 def outcome():
     return AnalysisOutcome(
         match_id="q1",
@@ -228,6 +247,41 @@ def outcome():
         ),
         latency_ms=10,
     )
+
+
+@pytest.fixture
+def extreme_outcome():
+    return AnalysisOutcome(
+        match_id="q1",
+        result=AnalysisResult(
+            match_id="q1",
+            recommended_sign="1",
+            confidence=90,
+            adjustments={"1": 20.0, "X": -30.0, "2": 10.0},
+            reasoning="extremo",
+        ),
+    )
+
+
+@pytest.fixture
+def changed_sign_outcome():
+    return AnalysisOutcome(
+        match_id="q1",
+        result=AnalysisResult(
+            match_id="q1",
+            recommended_sign="X",
+            confidence=60,
+            adjustments={"1": 3.0, "X": -1.5, "2": -1.5},
+            reasoning="cambio de signo",
+            revised=True,
+        ),
+        sign_changed=True,
+    )
+
+
+@pytest.fixture
+def failed_outcome():
+    return AnalysisOutcome(match_id="q1", result=None, error="boom")
 
 
 @pytest.fixture
