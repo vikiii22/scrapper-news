@@ -31,6 +31,12 @@ def run_all(args):
     run_analyze_quiniela(args)
     print("=== PIPELINE COMPLETADA ===")
 
+def run_analyze_ai(args):
+    """Ejecuta la capa IA sobre la jornada actual."""
+    print("Ejecutando capa IA...")
+    from src.ai.pipeline import main as ai_pipeline_main
+    return ai_pipeline_main(sys.argv[2:])
+
 def main():
     """Función principal del CLI."""
     parser = argparse.ArgumentParser(description="Quiniela Predictor CLI")
@@ -50,6 +56,19 @@ def main():
     # Comando para generar predicciones
     parser_predict = subparsers.add_parser('predict', help='Genera predicciones para los próximos partidos.')
     parser_predict.set_defaults(func=run_generate_predictions)
+
+    # Comando para la capa IA local
+    parser_ai = subparsers.add_parser('analyze-ai', help='Analiza la jornada con la capa IA local.')
+    parser_ai.add_argument('--baseline')
+    parser_ai.add_argument('--app-api-dir')
+    parser_ai.add_argument('--processed-dir')
+    parser_ai.add_argument('--jornada', type=int)
+    parser_ai.add_argument('--model')
+    parser_ai.add_argument('--no-debate', action='store_true')
+    parser_ai.add_argument('--concurrency', type=int)
+    parser_ai.add_argument('--limit', type=int)
+    parser_ai.add_argument('--dry-run', action='store_true')
+    parser_ai.set_defaults(func=run_analyze_ai)
     
     # Comando para ejecutar todo
     parser_all = subparsers.add_parser('all', help='Ejecuta recolección y análisis secuencialmente.')
