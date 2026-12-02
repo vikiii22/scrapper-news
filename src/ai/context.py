@@ -1,8 +1,26 @@
 """Señales de equipo y calidad de datos para los dossiers de la capa IA."""
+from dataclasses import dataclass, field
 from datetime import datetime
+import json
+from pathlib import Path
 from typing import Iterable
 
+from src.analysis.factors.importance import calculate_match_context
 from src.utils.normalizers import normalize_team_name
+
+
+@dataclass
+class ContextData:
+    """Datos recolectados que alimentan la construcción de dossiers."""
+
+    baseline: list[dict]
+    quiniela: list[dict]
+    standings: list[dict]
+    historical_matches: list[dict]
+    news: dict
+    global_matches: list[dict]
+    odds: dict = field(default_factory=dict)
+    league_by_team: dict[str, str] = field(default_factory=dict)
 
 
 def _parse_date(value) -> datetime:
@@ -208,3 +226,316 @@ def data_quality(
         "matches_away": matches_away,
         "warnings": warnings,
     }
+
+
+def _load_json_file(path: Path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _make_default_loader(data_dir: Path):
+    def _loader(name: str):
+        try:
+            from src.utils.mongo_loader import load_mongo_data
+
+            data = load_mongo_data(name)
+            if data:
+                return data
+        except Exception:
+            pass
+
+        for candidate in (
+            data_dir / "raw" / f"{name}.json",
+            data_dir / f"{name}.json",
+        ):
+            if candidate.exists():
+                return _load_json_file(candidate)
+        return []
+
+    return _loader
+
+
+def load_context_data(
+    baseline_path: Path | str,
+    data_dir: Path | str,
+    loader=None,
+) -> ContextData:
+    """Carga el baseline de la app y las colecciones de enriquecimiento."""
+    baseline_path = Path(baseline_path)
+    data_dir = Path(data_dir)
+
+    if not baseline_path.exists():
+        raise FileNotFoundError(
+            f"No existe el baseline {baseline_path}. "
+            "Ejecuta python main.py analyze primero."
+        )
+
+    baseline = _load_json_file(baseline_path)
+    if isinstance(baseline, dict):
+        baseline = baseline.get("matches", [])
+    if not isinstance(baseline, list):
+        raise ValueError("El baseline debe ser una lista de partidos")
+
+    if loader is None:
+        loader = _make_default_loader(data_dir)
+
+    quiniela = loader("quiniela_matches") or []
+    la_liga_standings = loader("la_liga_standings") or []
+    segunda_standings = loader("segunda_standings") or []
+    la_liga_matches = loader("la_liga_all_matches") or []
+    segunda_matches = loader("segunda_all_matches") or []
+    global_matches = loader("global_recent_matches") or []
+
+    raw_news = loader("news_data")
+    if isinstance(raw_news, list):
+        news = raw_news[0] if raw_news else {}
+    elif isinstance(raw_news, dict):
+        news = raw_news
+    else:
+        news = {}
+
+    raw_odds = loader("odds") or {}
+    if isinstance(raw_odds, list):
+        odds = {
+            str(item.get("match_number")): item
+            for item in raw_odds
+            if isinstance(item, dict) and item.get("match_number") is not None
+        }
+    elif isinstance(raw_odds, dict):
+        odds = raw_odds
+    else:
+        odds = {}
+
+    league_by_team: dict[str, str] = {}
+    for league, rows in (
+        ("La Liga", la_liga_standings),
+        ("Segunda", segunda_standings),
+    ):
+        for row in rows:
+            name = row.get("team_name") or row.get("team") or ""
+            if name:
+                league_by_team[normalize_team_name(name)] = league
+
+    return ContextData(
+        baseline=baseline,
+        quiniela=quiniela,
+        standings=la_liga_standings + segunda_standings,
+        historical_matches=la_liga_matches + segunda_matches,
+        news=news,
+        global_matches=global_matches,
+        odds=odds,
+        league_by_team=league_by_team,
+    )
+
+
+def _as_int(value) -> int | None:
+    if value is None:
+        return None
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def _find_standing(standings: Iterable[dict], team_name: str) -> dict:
+    normalized = normalize_team_name(team_name)
+    for row in standings:
+        if normalize_team_name(row.get("team_name", "")) == normalized:
+            return row
+    return {}
+
+
+def _team_info(
+    name: str,
+    standings: Iterable[dict],
+    form: dict,
+    venue_form: dict,
+    venue_key: str,
+) -> dict:
+    row = _find_standing(standings, name)
+    return {
+        "name": name,
+        "position": row.get("position"),
+        "points": row.get("points"),
+        "played": row.get("matches_played"),
+        "form_last_5": form["form_last_5"],
+        "goals_for_avg_5": form["goals_for_avg_5"],
+        "goals_against_avg_5": form["goals_against_avg_5"],
+        venue_key: venue_form["form_last_5"],
+    }
+
+
+def _injuries_from_news(news: dict, home_name: str, away_name: str) -> dict:
+    player_issues = news.get("player_issues", []) if isinstance(news, dict) else []
+    injuries = {"home": [], "away": []}
+    normalized_home = normalize_team_name(home_name)
+    normalized_away = normalize_team_name(away_name)
+
+    for issue in player_issues:
+        team = normalize_team_name(issue.get("team") or issue.get("team_name") or "")
+        entry = {
+            "name": issue.get("player") or issue.get("name"),
+            "rating": None,
+            "confidence": "low",
+            "source": issue.get("source"),
+        }
+        if team and team == normalized_home:
+            injuries["home"].append(entry)
+        elif team and team == normalized_away:
+            injuries["away"].append(entry)
+
+    return injuries
+
+
+def build_dossiers(data: ContextData, settings) -> list[dict]:
+    """Construye un dossier por partido del baseline, en orden de Quiniela."""
+    by_number: dict[int, dict] = {}
+    for q_match in data.quiniela:
+        number = _as_int(q_match.get("numero"))
+        if number is None:
+            continue
+        if number in by_number:
+            raise ValueError(f"Partido duplicado en la quiniela: {number}")
+        by_number[number] = q_match
+
+    seen_numbers: set[int] = set()
+    ordered_entries = []
+    for entry in data.baseline:
+        number = _as_int(entry.get("quiniela_match_number"))
+        if number is None:
+            raise ValueError(
+                "Baseline sin quiniela_match_number; "
+                "ejecuta python main.py analyze primero"
+            )
+        if number in seen_numbers:
+            raise ValueError(f"Partido duplicado en el baseline: {number}")
+        seen_numbers.add(number)
+        ordered_entries.append((number, entry))
+
+    ordered_entries.sort(key=lambda item: item[0])
+
+    dossiers = []
+    for number, entry in ordered_entries:
+        q_match = by_number.get(number)
+        if q_match is None:
+            raise ValueError(f"No hay partido de quiniela para el número {number}")
+
+        home_name = (
+            q_match.get("equipo_local_normalizado")
+            or q_match.get("equipo_local")
+            or entry["match_info"]["home_team"]
+        )
+        away_name = (
+            q_match.get("equipo_visitante_normalizado")
+            or q_match.get("equipo_visitante")
+            or entry["match_info"]["away_team"]
+        )
+        match_date = _parse_date(entry["match_info"]["date"])
+
+        form_home = summarize_form(
+            home_name, data.historical_matches, as_of=match_date
+        )
+        form_away = summarize_form(
+            away_name, data.historical_matches, as_of=match_date
+        )
+        home_venue_form = summarize_form(
+            home_name,
+            data.historical_matches,
+            as_of=match_date,
+            venue_filter="home",
+        )
+        away_venue_form = summarize_form(
+            away_name,
+            data.historical_matches,
+            as_of=match_date,
+            venue_filter="away",
+        )
+        h2h = summarize_h2h(
+            home_name,
+            away_name,
+            data.historical_matches,
+            as_of=match_date,
+        )
+        rest_home = rest_days(home_name, match_date, data.historical_matches)
+        rest_away = rest_days(away_name, match_date, data.historical_matches)
+        importance = calculate_match_context(
+            home_name, away_name, data.standings
+        )
+
+        injuries = _injuries_from_news(data.news, home_name, away_name)
+        has_injuries = bool(injuries["home"] or injuries["away"])
+
+        odds_for_match = (
+            data.odds.get(str(number)) or data.odds.get(number) or {}
+        )
+        if isinstance(odds_for_match, dict) and "odds" in odds_for_match:
+            odds_for_match = odds_for_match["odds"]
+
+        factors = entry.get("factors", {}) or {}
+        losilla = entry.get("losilla_data") or factors.get("losilla_data")
+        has_losilla = bool(losilla)
+
+        quality = data_quality(
+            has_odds=bool(odds_for_match),
+            has_losilla=has_losilla,
+            has_injuries=has_injuries,
+            has_xg=False,
+            matches_home=form_home["matches_analyzed"],
+            matches_away=form_away["matches_analyzed"],
+        )
+
+        probabilities = entry.get("probabilities", {})
+        baseline = {
+            "probabilities": {
+                "1": probabilities.get("home", 0.0),
+                "X": probabilities.get("draw", 0.0),
+                "2": probabilities.get("away", 0.0),
+            },
+            "recommended": entry.get("prediction"),
+            "confidence": entry.get("confidence"),
+            "factors": factors,
+            "predicted_score": entry.get("predicted_score")
+            or factors.get("predicted_score"),
+        }
+
+        dossiers.append(
+            {
+                "match_id": f"q{number}",
+                "quiniela_number": number,
+                "league": data.league_by_team.get(
+                    normalize_team_name(home_name), "Unknown"
+                ),
+                "match_date": match_date.isoformat(),
+                "home_team": _team_info(
+                    home_name,
+                    data.standings,
+                    form_home,
+                    home_venue_form,
+                    "home_form_last_5",
+                ),
+                "away_team": _team_info(
+                    away_name,
+                    data.standings,
+                    form_away,
+                    away_venue_form,
+                    "away_form_last_5",
+                ),
+                "h2h": h2h,
+                "rest_days": {"home": rest_home, "away": rest_away},
+                "importance": importance,
+                "injuries": injuries,
+                "news": {
+                    "player_issues": data.news.get("player_issues", [])
+                    if isinstance(data.news, dict)
+                    else [],
+                    "logistic_issues": data.news.get("logistic_issues", [])
+                    if isinstance(data.news, dict)
+                    else [],
+                },
+                "odds": odds_for_match,
+                "losilla": losilla,
+                "baseline": baseline,
+                "data_quality": quality,
+            }
+        )
+
+    return dossiers

@@ -1,9 +1,17 @@
 """Tests para las señales de equipo y la calidad de datos."""
 from datetime import datetime
+import json
 
 import pytest
 
-from src.ai.context import data_quality, rest_days, summarize_form, summarize_h2h
+from src.ai.context import (
+    build_dossiers,
+    data_quality,
+    load_context_data,
+    rest_days,
+    summarize_form,
+    summarize_h2h,
+)
 
 
 def test_summarize_form_uses_last_five_and_team_perspective(historical_matches):
@@ -77,3 +85,58 @@ def test_data_quality_adds_signals_and_warnings():
 
     assert quality["score"] == pytest.approx(1.0)
     assert quality["warnings"] == []
+
+
+def test_build_dossiers_keeps_quiniela_order_and_baseline(context_data, settings):
+    dossiers = build_dossiers(context_data, settings)
+
+    assert [d["match_id"] for d in dossiers] == ["q1", "q2"]
+    assert dossiers[0]["baseline"]["probabilities"] == {
+        "1": 48.2,
+        "X": 27.1,
+        "2": 24.7,
+    }
+    assert dossiers[0]["data_quality"]["score"] >= 0.4
+    assert dossiers[0]["home_team"]["name"] == "Home"
+    assert dossiers[0]["league"] == "La Liga"
+
+
+def test_build_dossiers_rejects_duplicate_numbers(context_data, settings):
+    context_data.quiniela.append(dict(context_data.quiniela[0]))
+
+    with pytest.raises(ValueError, match="duplicado"):
+        build_dossiers(context_data, settings)
+
+
+def test_build_dossiers_requires_match_number(context_data, settings):
+    context_data.baseline[0].pop("quiniela_match_number")
+
+    with pytest.raises(ValueError, match="quiniela_match_number"):
+        build_dossiers(context_data, settings)
+
+
+def test_load_context_data_reports_missing_baseline(tmp_path):
+    with pytest.raises(FileNotFoundError, match="python main.py analyze"):
+        load_context_data(tmp_path / "missing.json", tmp_path, loader=lambda name: [])
+
+
+def test_load_context_data_reads_baseline(tmp_path):
+    baseline = [
+        {
+            "match_info": {
+                "home_team": "Home",
+                "away_team": "Away",
+                "date": "2026-03-01T14:00:00",
+            },
+            "probabilities": {"home": 48.2, "draw": 27.1, "away": 24.7},
+            "quiniela_match_number": 1,
+        }
+    ]
+    path = tmp_path / "predictions.json"
+    path.write_text(json.dumps(baseline), encoding="utf-8")
+
+    data = load_context_data(path, tmp_path, loader=lambda name: [])
+
+    assert data.baseline[0]["quiniela_match_number"] == 1
+    assert data.quiniela == []
+    assert data.news == {}
