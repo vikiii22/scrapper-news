@@ -7,6 +7,7 @@ import pytest
 from src.ai.context import (
     build_dossiers,
     data_quality,
+    home_bias_check,
     load_context_data,
     rest_days,
     summarize_form,
@@ -155,3 +156,58 @@ def test_build_dossiers_rejects_baseline_quiniela_mismatch(context_data, setting
 
     with pytest.raises(ValueError, match="no coincide"):
         build_dossiers(context_data, settings)
+
+
+def test_home_bias_check_flags_home_favorite_against_strong_visitor():
+    check = home_bias_check(
+        {"probabilities": {"1": 40.0, "X": 32.0, "2": 28.0}},
+        {"points_per_match": 1.0, "matches_analyzed": 5},
+        {"points_per_match": 2.0, "matches_analyzed": 5},
+    )
+
+    assert check["risk"] == "high"
+    assert check["baseline_home_gap"] == pytest.approx(8.0)
+    assert check["venue_edge"] == pytest.approx(-1.0)
+    assert check["sample_ok"] is True
+
+
+def test_home_bias_check_medium_when_home_gap_is_large():
+    check = home_bias_check(
+        {"probabilities": {"1": 50.0, "X": 25.0, "2": 25.0}},
+        {"points_per_match": 1.0, "matches_analyzed": 5},
+        {"points_per_match": 2.0, "matches_analyzed": 5},
+    )
+
+    assert check["risk"] == "medium"
+
+
+def test_home_bias_check_low_when_baseline_does_not_favor_home():
+    check = home_bias_check(
+        {"probabilities": {"1": 30.0, "X": 40.0, "2": 30.0}},
+        {"points_per_match": 1.0, "matches_analyzed": 5},
+        {"points_per_match": 2.0, "matches_analyzed": 5},
+    )
+
+    assert check["risk"] == "low"
+
+
+def test_home_bias_check_marks_short_samples():
+    check = home_bias_check(
+        {"probabilities": {"1": 40.0, "X": 32.0, "2": 28.0}},
+        {"points_per_match": 1.0, "matches_analyzed": 3},
+        {"points_per_match": 2.0, "matches_analyzed": 4},
+    )
+
+    assert check["sample_ok"] is False
+
+
+def test_build_dossiers_includes_home_bias_check(context_data, settings):
+    dossier = build_dossiers(context_data, settings)[0]
+
+    check = dossier["home_bias_check"]
+    assert {
+        "baseline_home_favored",
+        "venue_edge",
+        "risk",
+        "sample_ok",
+    } <= set(check)

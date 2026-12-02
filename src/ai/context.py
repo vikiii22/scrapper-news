@@ -396,6 +396,8 @@ def _team_info(
         "goals_for_avg_5": form["goals_for_avg_5"],
         "goals_against_avg_5": form["goals_against_avg_5"],
         venue_key: venue_form["form_last_5"],
+        "venue_points_per_match": venue_form["points_per_match"],
+        "venue_matches_analyzed": venue_form["matches_analyzed"],
     }
 
 
@@ -442,6 +444,54 @@ def _injuries_from_news(news: dict, home_name: str, away_name: str) -> dict:
             injuries["away"].append(entry)
 
     return injuries
+
+
+def home_bias_check(
+    baseline: dict,
+    home_venue_form: dict,
+    away_venue_form: dict,
+) -> dict:
+    """Contrasta la ventaja local del baseline con el split fuera del visitante."""
+    probabilities = baseline.get("probabilities", {})
+    p1 = float(probabilities.get("1", 0.0))
+    px = float(probabilities.get("X", 0.0))
+    p2 = float(probabilities.get("2", 0.0))
+
+    home_ppp = float(home_venue_form.get("points_per_match", 0.0))
+    away_ppp = float(away_venue_form.get("points_per_match", 0.0))
+    home_sample = int(home_venue_form.get("matches_analyzed", 0))
+    away_sample = int(away_venue_form.get("matches_analyzed", 0))
+
+    home_favored = p1 >= px and p1 >= p2
+    gap = p1 - max(px, p2)
+    away_resistant = away_ppp >= home_ppp
+
+    if home_favored and away_resistant and gap <= 10:
+        risk = "high"
+    elif home_favored and away_resistant:
+        risk = "medium"
+    else:
+        risk = "low"
+
+    sample_ok = min(home_sample, away_sample) >= 5
+    reason = (
+        f"Baseline {'favorece' if home_favored else 'no favorece'} al local "
+        f"(gap {gap:.1f}); local {home_ppp:.2f} PPG en casa vs visitante "
+        f"{away_ppp:.2f} PPG fuera; muestra {home_sample}/{away_sample}."
+    )
+
+    return {
+        "baseline_home_favored": home_favored,
+        "baseline_home_gap": round(gap, 2),
+        "home_ppp": round(home_ppp, 2),
+        "away_ppp": round(away_ppp, 2),
+        "venue_edge": round(home_ppp - away_ppp, 2),
+        "home_sample": home_sample,
+        "away_sample": away_sample,
+        "sample_ok": sample_ok,
+        "risk": risk,
+        "reason": reason,
+    }
 
 
 def build_dossiers(data: ContextData, settings) -> list[dict]:
@@ -603,6 +653,9 @@ def build_dossiers(data: ContextData, settings) -> list[dict]:
                 "odds": odds_for_match,
                 "losilla": losilla,
                 "baseline": baseline,
+                "home_bias_check": home_bias_check(
+                    baseline, home_venue_form, away_venue_form
+                ),
                 "data_quality": quality,
             }
         )
