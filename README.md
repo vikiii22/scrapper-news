@@ -80,7 +80,7 @@ La capa IA es una **segunda opinión acotada**: no calcula el 1X2 desde cero ni 
 1. Instala [Ollama para Windows](https://ollama.com/download) (o el equivalente de tu sistema).
 2. Descarga un modelo pequeño en cuantización Q4. Empieza por un 8B si tienes poca VRAM:
    ```bash
-   ollama pull qwen2.5:8b-instruct-q4_K_M
+   ollama pull qwen2.5:7b-instruct-q4_K_M
    ```
    Con una RTX 3060 de 12 GB se puede probar también un 12B/14B Q4_K_M.
 3. Configura el contexto y el paralelismo del servidor antes de arrancarlo:
@@ -89,6 +89,18 @@ La capa IA es una **segunda opinión acotada**: no calcula el 1X2 desde cero ni 
    set OLLAMA_NUM_PARALLEL=3
    set OLLAMA_MAX_LOADED_MODELS=1
    ```
+
+Alternativa con Docker (probada con una RTX 3060 de 12 GB):
+
+```bash
+docker run -d --gpus=all --name ollama -p 11434:11434 \
+  -v ollama:/root/.ollama \
+  -e OLLAMA_CONTEXT_LENGTH=4096 \
+  -e OLLAMA_NUM_PARALLEL=3 \
+  -e OLLAMA_MAX_LOADED_MODELS=1 \
+  ollama/ollama:latest
+docker exec ollama ollama pull qwen2.5:7b-instruct-q4_K_M
+```
 
 ### Variables de entorno
 
@@ -107,7 +119,7 @@ python main.py analyze-ai
 python main.py analyze-ai --dry-run --limit 3
 
 # Prueba corta con un modelo concreto
-python main.py analyze-ai --model qwen2.5:8b-instruct-q4_K_M --limit 3
+python main.py analyze-ai --model qwen2.5:7b-instruct-q4_K_M --limit 3
 ```
 
 Salidas (nunca se sobrescribe `app/api/predictions.json`):
