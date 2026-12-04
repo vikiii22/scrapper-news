@@ -52,8 +52,24 @@ def load_data(collection_name):
 
     return load_local_data(collection_name)
 
-def main():
+def main(refresh=True):
     """Función principal para el análisis de la quiniela."""
+    if refresh:
+        try:
+            from scrapers.quiniela15 import refresh_local_quiniela
+
+            jornada, total = refresh_local_quiniela()
+            print(
+                f"Quiniela actualizada desde Quiniela15: "
+                f"jornada {jornada}, {total} partidos."
+            )
+        except Exception as exc:
+            print(
+                "Advertencia: no se pudo actualizar la quiniela "
+                f"automáticamente: {exc}"
+            )
+            print("Se usarán los datos locales.")
+
     print("Iniciando análisis de la quiniela con datos locales...")
 
     # Cargar datos necesarios usando la función robusta

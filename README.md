@@ -109,8 +109,10 @@ Copia `.env.example` a `.env` y rellena `LLM_MODEL` con el nombre exacto del mod
 ### Uso
 
 ```bash
-# 1. Genera el baseline de la app (incluye el número de partido de quiniela)
+# 1. Descarga la jornada actual de Quiniela15 y genera el baseline de la app
 python main.py analyze
+# Si no hay red o quieres usar los JSON locales:
+python main.py analyze --no-refresh
 
 # 2. Ejecuta la capa IA sobre ese baseline
 python main.py analyze-ai

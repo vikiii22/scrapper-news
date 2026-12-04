@@ -33,8 +33,12 @@ class QuinielaAnalyzer:
         bets = []
         for q_match in quiniela_matches:
             # Normalizar nombres de equipos de la quiniela
-            q_home_norm = normalize_team_name(q_match['equipo_local'])
-            q_away_norm = normalize_team_name(q_match['equipo_visitante'])
+            q_home_norm = q_match.get("equipo_local_normalizado") or normalize_team_name(
+                q_match["equipo_local"]
+            )
+            q_away_norm = q_match.get("equipo_visitante_normalizado") or normalize_team_name(
+                q_match["equipo_visitante"]
+            )
             
             # Obtener el número de partido de la quiniela (1-15)
             # Convertir a int porque losilla_data usa keys enteros

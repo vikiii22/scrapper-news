@@ -15,7 +15,7 @@ def run_analyze_quiniela(args):
     """Ejecuta el script de análisis de la quiniela."""
     print("Ejecutando análisis de la quiniela...")
     from scripts.analyze_quiniela import main as analyze_quiniela_main
-    analyze_quiniela_main()
+    analyze_quiniela_main(refresh=not getattr(args, 'no_refresh', False))
 
 def run_generate_predictions(args):
     """Ejecuta el script de generación de predicciones."""
@@ -51,6 +51,7 @@ def main():
 
     # Comando para analizar la quiniela
     parser_analyze = subparsers.add_parser('analyze', help='Analiza la quiniela de la jornada.')
+    parser_analyze.add_argument('--no-refresh', action='store_true', help='Usa los datos locales sin descargar la jornada actual.')
     parser_analyze.set_defaults(func=run_analyze_quiniela)
 
     # Comando para generar predicciones

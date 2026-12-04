@@ -34,3 +34,31 @@ def test_generate_quiniela_bets_preserves_match_number():
     )
 
     assert ticket.bets[0].match_number == 3
+
+
+def test_generate_quiniela_bets_uses_precomputed_normalized_names():
+    analyzer = QuinielaAnalyzer(predictor=FakePredictor())
+    ticket = analyzer.generate_quiniela_bets(
+        [
+            {
+                "numero": "1",
+                "equipo_local": "R. Santander",
+                "equipo_visitante": "Deportivo",
+                "equipo_local_normalizado": "Real Racing Club",
+                "equipo_visitante_normalizado": "Deportivo La Coruña",
+            }
+        ],
+        [
+            {
+                "id": 1,
+                "home_team_id": 10,
+                "home_team_name": "Real Racing Club",
+                "away_team_id": 20,
+                "away_team_name": "Deportivo La Coruña",
+                "date": "2026-12-05T14:00:00",
+                "league": "Segunda",
+            }
+        ],
+    )
+
+    assert ticket.bets[0].match_number == 1
