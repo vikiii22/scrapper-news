@@ -1,481 +1,1096 @@
 [
     {
         "match_info": {
-            "home_team": "Elche",
-            "away_team": "Mallorca",
-            "date": "2026-03-21T14:00:00"
-        },
-        "prediction": "2",
-        "confidence": 35.3992543315464,
-        "probabilities": {
-            "home": 35.296804331546404,
-            "draw": 29.30394133690719,
-            "away": 35.3992543315464
-        },
-        "losilla_data": {
-            "jugados": {
-                "1": 55.71,
-                "X": 27.08,
-                "2": 17.21
-            },
-            "probables": {
-                "1": 44.72,
-                "X": 28.9,
-                "2": 26.38
-            },
-            "lae": {
-                "1": 0.0,
-                "X": 0.0,
-                "2": 0.0
-            }
-        }
-    },
-    {
-        "match_info": {
-            "home_team": "Espanyol",
-            "away_team": "Getafe",
-            "date": "2026-03-21T16:15:00"
-        },
-        "prediction": "2",
-        "confidence": 36.7924793315464,
-        "probabilities": {
-            "home": 34.11557933154641,
-            "draw": 29.09194133690719,
-            "away": 36.7924793315464
-        },
-        "losilla_data": {
-            "jugados": {
-                "1": 45.14,
-                "X": 34.72,
-                "2": 20.14
-            },
-            "probables": {
-                "1": 39.16,
-                "X": 32.19,
-                "2": 28.65
-            },
-            "lae": {
-                "1": 0.0,
-                "X": 0.0,
-                "2": 0.0
-            }
-        }
-    },
-    {
-        "match_info": {
-            "home_team": "Levante UD",
-            "away_team": "Real Oviedo",
-            "date": "2026-03-21T18:30:00"
+            "home_team": "Real Racing Club",
+            "away_team": "Deportivo La Coruña",
+            "date": "2026-12-05T14:00:00"
         },
         "prediction": "1",
-        "confidence": 35.8521793315464,
+        "confidence": 67.75999053933103,
         "probabilities": {
-            "home": 35.8521793315464,
-            "draw": 30.161441336907192,
-            "away": 33.9863793315464
+            "home": 67.75999053933103,
+            "draw": 24.68673098221921,
+            "away": 7.553278478449774
         },
+        "factors": {
+            "home_away": 0.8,
+            "away_performance": -0.4,
+            "form": 4.94,
+            "h2h": 0.0,
+            "rest_days": 0.0,
+            "importance": -2.45,
+            "importance_tension": 2.45,
+            "match_balance": 0.49,
+            "standings": 0.6,
+            "weather": 0.0,
+            "players": 0.0,
+            "total": 5.427000000000001,
+            "poisson_lambda_home": 2.935556,
+            "poisson_lambda_away": 0.9197530000000002,
+            "predicted_score": "2-0",
+            "neutral_ground": false,
+            "xg_used": false,
+            "odds_used": false,
+            "losilla_used": true,
+            "losilla_data": {
+                "jugados": {
+                    "1": 26.97,
+                    "X": 25.43,
+                    "2": 47.6
+                },
+                "probables": {
+                    "1": 27.76,
+                    "X": 27.52,
+                    "2": 44.72
+                },
+                "lae": {
+                    "1": 20.0,
+                    "X": 23.0,
+                    "2": 57.0
+                }
+            }
+        },
+        "predicted_score": "2-0",
+        "quiniela_match_number": 1,
         "losilla_data": {
             "jugados": {
-                "1": 49.97,
-                "X": 25.32,
-                "2": 24.71
+                "1": 26.97,
+                "X": 25.43,
+                "2": 47.6
             },
             "probables": {
-                "1": 42.6,
-                "X": 28.61,
-                "2": 28.79
+                "1": 27.76,
+                "X": 27.52,
+                "2": 44.72
             },
             "lae": {
-                "1": 0.0,
-                "X": 0.0,
-                "2": 0.0
+                "1": 20.0,
+                "X": 23.0,
+                "2": 57.0
             }
         }
     },
     {
         "match_info": {
-            "home_team": "Osasuna",
-            "away_team": "Girona FC",
-            "date": "2026-03-21T18:30:00"
+            "home_team": "Rayo Vallecano",
+            "away_team": "Levante",
+            "date": "2026-12-05T16:15:00"
         },
         "prediction": "1",
-        "confidence": 35.84637933154641,
+        "confidence": 64.03670328246554,
         "probabilities": {
-            "home": 35.84637933154641,
-            "draw": 29.293941336907192,
-            "away": 34.8596793315464
+            "home": 64.03670328246554,
+            "draw": 25.764962956191585,
+            "away": 10.198333761342884
         },
+        "factors": {
+            "home_away": 0.36,
+            "away_performance": -1.2,
+            "form": 2.16,
+            "h2h": 0.0,
+            "rest_days": 0.0,
+            "importance": -0.25,
+            "importance_tension": 4.0,
+            "match_balance": 0.67,
+            "standings": 0.39,
+            "weather": 0.0,
+            "players": 0.0,
+            "total": 4.138,
+            "poisson_lambda_home": 1.6210759679999995,
+            "poisson_lambda_away": 0.65957416,
+            "predicted_score": "1-0",
+            "neutral_ground": false,
+            "xg_used": false,
+            "odds_used": false,
+            "losilla_used": true,
+            "losilla_data": {
+                "jugados": {
+                    "1": 96.63,
+                    "X": 1.75,
+                    "2": 1.62
+                },
+                "probables": {
+                    "1": 83.32,
+                    "X": 10.29,
+                    "2": 6.39
+                },
+                "lae": {
+                    "1": 91.0,
+                    "X": 5.0,
+                    "2": 4.0
+                }
+            }
+        },
+        "predicted_score": "1-0",
+        "quiniela_match_number": 2,
         "losilla_data": {
             "jugados": {
-                "1": 50.07,
-                "X": 25.8,
-                "2": 24.13
+                "1": 96.63,
+                "X": 1.75,
+                "2": 1.62
             },
             "probables": {
-                "1": 43.23,
-                "X": 28.21,
-                "2": 28.56
+                "1": 83.32,
+                "X": 10.29,
+                "2": 6.39
             },
             "lae": {
-                "1": 0.0,
-                "X": 0.0,
-                "2": 0.0
+                "1": 91.0,
+                "X": 5.0,
+                "2": 4.0
             }
         }
     },
     {
         "match_info": {
-            "home_team": "Sevilla",
-            "away_team": "Valencia",
-            "date": "2026-03-21T21:00:00"
+            "home_team": "Villarreal",
+            "away_team": "Real Sociedad",
+            "date": "2026-12-05T18:30:00"
         },
-        "prediction": "2",
-        "confidence": 35.5429793315464,
+        "prediction": "1",
+        "confidence": 62.255218084402074,
         "probabilities": {
-            "home": 34.65107933154641,
-            "draw": 29.805941336907193,
-            "away": 35.5429793315464
+            "home": 62.255218084402074,
+            "draw": 25.452521204459895,
+            "away": 12.292260711138029
         },
+        "factors": {
+            "home_away": -0.53,
+            "away_performance": 1.2,
+            "form": 3.63,
+            "h2h": 0.0,
+            "rest_days": 0.0,
+            "importance": 1.7,
+            "importance_tension": 1.7,
+            "match_balance": 0.64,
+            "standings": -0.42,
+            "weather": 0.0,
+            "players": 0.0,
+            "total": 0.974,
+            "poisson_lambda_home": 2.7070018000000005,
+            "poisson_lambda_away": 1.1880816,
+            "predicted_score": "2-1",
+            "neutral_ground": false,
+            "xg_used": false,
+            "odds_used": false,
+            "losilla_used": true,
+            "losilla_data": {
+                "jugados": {
+                    "1": 53.51,
+                    "X": 23.64,
+                    "2": 22.85
+                },
+                "probables": {
+                    "1": 47.39,
+                    "X": 25.87,
+                    "2": 26.74
+                },
+                "lae": {
+                    "1": 51.0,
+                    "X": 25.0,
+                    "2": 24.0
+                }
+            }
+        },
+        "predicted_score": "2-1",
+        "quiniela_match_number": 3,
         "losilla_data": {
             "jugados": {
-                "1": 53.55,
-                "X": 31.75,
-                "2": 14.7
+                "1": 53.51,
+                "X": 23.64,
+                "2": 22.85
             },
             "probables": {
-                "1": 41.88,
-                "X": 30.49,
-                "2": 27.63
+                "1": 47.39,
+                "X": 25.87,
+                "2": 26.74
             },
             "lae": {
-                "1": 0.0,
-                "X": 0.0,
-                "2": 0.0
+                "1": 51.0,
+                "X": 25.0,
+                "2": 24.0
             }
         }
     },
     {
         "match_info": {
             "home_team": "Barcelona",
-            "away_team": "Rayo Vallecano",
-            "date": "2026-03-22T14:00:00"
+            "away_team": "Celta Vigo",
+            "date": "2026-12-05T21:00:00"
         },
         "prediction": "1",
-        "confidence": 47.92200433154641,
+        "confidence": 76.14057310930829,
         "probabilities": {
-            "home": 47.92200433154641,
-            "draw": 23.359441336907192,
-            "away": 28.718554331546397
+            "home": 76.14057310930829,
+            "draw": 19.289583357936234,
+            "away": 4.569843532755479
         },
+        "factors": {
+            "home_away": 2.62,
+            "away_performance": -1.11,
+            "form": 5.5,
+            "h2h": 0.0,
+            "rest_days": 0.0,
+            "importance": 0.5,
+            "importance_tension": 4.0,
+            "match_balance": 0.0,
+            "standings": 1.92,
+            "weather": 0.0,
+            "players": 0.0,
+            "total": 13.18,
+            "poisson_lambda_home": 3.3782566000000003,
+            "poisson_lambda_away": 0.6618384,
+            "predicted_score": "3-0",
+            "neutral_ground": false,
+            "xg_used": false,
+            "odds_used": false,
+            "losilla_used": true,
+            "losilla_data": {
+                "jugados": {
+                    "1": 52.35,
+                    "X": 21.55,
+                    "2": 26.1
+                },
+                "probables": {
+                    "1": 48.57,
+                    "X": 24.23,
+                    "2": 27.2
+                },
+                "lae": {
+                    "1": 48.0,
+                    "X": 25.0,
+                    "2": 27.0
+                }
+            }
+        },
+        "predicted_score": "3-0",
+        "quiniela_match_number": 4,
         "losilla_data": {
             "jugados": {
-                "1": 95.11,
-                "X": 3.37,
-                "2": 1.52
+                "1": 52.35,
+                "X": 21.55,
+                "2": 26.1
             },
             "probables": {
-                "1": 76.29,
-                "X": 14.26,
-                "2": 9.45
+                "1": 48.57,
+                "X": 24.23,
+                "2": 27.2
             },
             "lae": {
-                "1": 0.0,
-                "X": 0.0,
-                "2": 0.0
+                "1": 48.0,
+                "X": 25.0,
+                "2": 27.0
             }
         }
     },
     {
         "match_info": {
-            "home_team": "Celta Vigo",
-            "away_team": "Deportivo Alavés",
-            "date": "2026-03-22T16:15:00"
+            "home_team": "Osasuna",
+            "away_team": "Elche",
+            "date": "2026-12-06T14:00:00"
         },
         "prediction": "1",
-        "confidence": 39.85867933154641,
+        "confidence": 47.05375744581597,
         "probabilities": {
-            "home": 39.85867933154641,
-            "draw": 28.257941336907187,
-            "away": 31.883379331546397
+            "home": 47.05375744581597,
+            "draw": 28.39793955277065,
+            "away": 24.548303001413384
         },
+        "factors": {
+            "home_away": 0.0,
+            "away_performance": 0.4,
+            "form": 1.33,
+            "h2h": 0.0,
+            "rest_days": 0.0,
+            "importance": -0.5,
+            "importance_tension": 4.0,
+            "match_balance": 0.42,
+            "standings": 0.67,
+            "weather": 0.0,
+            "players": 0.0,
+            "total": 2.089,
+            "poisson_lambda_home": 1.577611236,
+            "poisson_lambda_away": 1.0153159640000002,
+            "predicted_score": "1-1",
+            "neutral_ground": false,
+            "xg_used": false,
+            "odds_used": false,
+            "losilla_used": true,
+            "losilla_data": {
+                "jugados": {
+                    "1": 32.18,
+                    "X": 23.71,
+                    "2": 44.11
+                },
+                "probables": {
+                    "1": 33.0,
+                    "X": 25.17,
+                    "2": 41.83
+                },
+                "lae": {
+                    "1": 28.0,
+                    "X": 23.0,
+                    "2": 49.0
+                }
+            }
+        },
+        "predicted_score": "1-1",
+        "quiniela_match_number": 5,
         "losilla_data": {
             "jugados": {
-                "1": 77.05,
-                "X": 15.87,
-                "2": 7.08
+                "1": 32.18,
+                "X": 23.71,
+                "2": 44.11
             },
             "probables": {
-                "1": 51.8,
-                "X": 28.5,
-                "2": 19.7
+                "1": 33.0,
+                "X": 25.17,
+                "2": 41.83
             },
             "lae": {
-                "1": 0.0,
-                "X": 0.0,
-                "2": 0.0
+                "1": 28.0,
+                "X": 23.0,
+                "2": 49.0
             }
         }
     },
     {
         "match_info": {
             "home_team": "Athletic Club",
-            "away_team": "Real Betis",
-            "date": "2026-03-22T18:30:00"
-        },
-        "prediction": "1",
-        "confidence": 35.63775433154641,
-        "probabilities": {
-            "home": 35.63775433154641,
-            "draw": 28.995941336907194,
-            "away": 35.3663043315464
-        },
-        "losilla_data": {
-            "jugados": {
-                "1": 50.45,
-                "X": 30.22,
-                "2": 19.33
-            },
-            "probables": {
-                "1": 43.61,
-                "X": 28.32,
-                "2": 28.07
-            },
-            "lae": {
-                "1": 0.0,
-                "X": 0.0,
-                "2": 0.0
-            }
-        }
-    },
-    {
-        "match_info": {
-            "home_team": "Leganés",
-            "away_team": "AD Ceuta",
-            "date": "2026-03-21T14:00:00"
-        },
-        "prediction": "1",
-        "confidence": 35.81830433154641,
-        "probabilities": {
-            "home": 35.81830433154641,
-            "draw": 28.44544133690719,
-            "away": 35.736254331546405
-        },
-        "losilla_data": {
-            "jugados": {
-                "1": 57.19,
-                "X": 27.48,
-                "2": 15.33
-            },
-            "probables": {
-                "1": 49.33,
-                "X": 27.37,
-                "2": 23.3
-            },
-            "lae": {
-                "1": 0.0,
-                "X": 0.0,
-                "2": 0.0
-            }
-        }
-    },
-    {
-        "match_info": {
-            "home_team": "FC Andorra",
-            "away_team": "Eibar",
-            "date": "2026-03-21T16:15:00"
-        },
-        "prediction": "1",
-        "confidence": 36.14000433154641,
-        "probabilities": {
-            "home": 36.14000433154641,
-            "draw": 29.01794133690719,
-            "away": 34.8420543315464
-        },
-        "losilla_data": {
-            "jugados": {
-                "1": 43.6,
-                "X": 30.83,
-                "2": 25.57
-            },
-            "probables": {
-                "1": 38.94,
-                "X": 29.77,
-                "2": 31.29
-            },
-            "lae": {
-                "1": 0.0,
-                "X": 0.0,
-                "2": 0.0
-            }
-        }
-    },
-    {
-        "match_info": {
-            "home_team": "Cádiz",
-            "away_team": "Málaga",
-            "date": "2026-03-21T18:30:00"
+            "away_team": "Real Madrid",
+            "date": "2026-12-06T16:15:00"
         },
         "prediction": "2",
-        "confidence": 40.0039293315464,
+        "confidence": 50.343740456865824,
         "probabilities": {
-            "home": 32.15762933154641,
-            "draw": 27.838441336907195,
-            "away": 40.0039293315464
+            "home": 23.31622315123124,
+            "draw": 26.34003639190293,
+            "away": 50.343740456865824
         },
+        "factors": {
+            "home_away": 0.0,
+            "away_performance": 3.09,
+            "form": -2.15,
+            "h2h": 0.0,
+            "rest_days": 0.0,
+            "importance": -2.6,
+            "importance_tension": 2.6,
+            "match_balance": 0.15,
+            "standings": -0.96,
+            "weather": 0.0,
+            "players": 0.0,
+            "total": -8.51,
+            "poisson_lambda_home": 1.6226035200000002,
+            "poisson_lambda_away": 2.32136192,
+            "predicted_score": "1-2",
+            "neutral_ground": false,
+            "xg_used": false,
+            "odds_used": false,
+            "losilla_used": true,
+            "losilla_data": {
+                "jugados": {
+                    "1": 56.12,
+                    "X": 20.69,
+                    "2": 23.19
+                },
+                "probables": {
+                    "1": 45.69,
+                    "X": 24.93,
+                    "2": 29.38
+                },
+                "lae": {
+                    "1": 53.0,
+                    "X": 20.0,
+                    "2": 27.0
+                }
+            }
+        },
+        "predicted_score": "1-2",
+        "quiniela_match_number": 6,
         "losilla_data": {
             "jugados": {
-                "1": 30.67,
-                "X": 28.36,
-                "2": 40.97
+                "1": 56.12,
+                "X": 20.69,
+                "2": 23.19
             },
             "probables": {
-                "1": 35.27,
-                "X": 29.33,
-                "2": 35.4
+                "1": 45.69,
+                "X": 24.93,
+                "2": 29.38
             },
             "lae": {
-                "1": 0.0,
-                "X": 0.0,
-                "2": 0.0
+                "1": 53.0,
+                "X": 20.0,
+                "2": 27.0
+            }
+        }
+    },
+    {
+        "match_info": {
+            "home_team": "Getafe",
+            "away_team": "Valencia",
+            "date": "2026-12-06T18:30:00"
+        },
+        "prediction": "2",
+        "confidence": 38.55702978293775,
+        "probabilities": {
+            "home": 33.07015821677689,
+            "draw": 28.372812000285368,
+            "away": 38.55702978293775
+        },
+        "factors": {
+            "home_away": 0.0,
+            "away_performance": 1.56,
+            "form": -1.94,
+            "h2h": 0.0,
+            "rest_days": 0.0,
+            "importance": 0.0,
+            "importance_tension": 4.0,
+            "match_balance": 0.94,
+            "standings": -0.08,
+            "weather": 0.0,
+            "players": 0.0,
+            "total": -3.3120000000000003,
+            "poisson_lambda_home": 1.0594888,
+            "poisson_lambda_away": 1.2946693000000002,
+            "predicted_score": "1-1",
+            "neutral_ground": false,
+            "xg_used": false,
+            "odds_used": false,
+            "losilla_used": true,
+            "losilla_data": {
+                "jugados": {
+                    "1": 82.62,
+                    "X": 12.62,
+                    "2": 4.76
+                },
+                "probables": {
+                    "1": 62.58,
+                    "X": 21.93,
+                    "2": 15.49
+                },
+                "lae": {
+                    "1": 83.0,
+                    "X": 10.0,
+                    "2": 7.0
+                }
+            }
+        },
+        "predicted_score": "1-1",
+        "quiniela_match_number": 7,
+        "losilla_data": {
+            "jugados": {
+                "1": 82.62,
+                "X": 12.62,
+                "2": 4.76
+            },
+            "probables": {
+                "1": 62.58,
+                "X": 21.93,
+                "2": 15.49
+            },
+            "lae": {
+                "1": 83.0,
+                "X": 10.0,
+                "2": 7.0
+            }
+        }
+    },
+    {
+        "match_info": {
+            "home_team": "Atlético Madrid",
+            "away_team": "Real Betis",
+            "date": "2026-12-06T21:00:00"
+        },
+        "prediction": "1",
+        "confidence": 47.33239700651949,
+        "probabilities": {
+            "home": 47.33239700651949,
+            "draw": 28.31377335922496,
+            "away": 24.353829634255547
+        },
+        "factors": {
+            "home_away": 1.24,
+            "away_performance": 1.2,
+            "form": 0.77,
+            "h2h": 0.0,
+            "rest_days": 0.0,
+            "importance": 1.24,
+            "importance_tension": 3.96,
+            "match_balance": 0.74,
+            "standings": 0.29,
+            "weather": 0.0,
+            "players": 0.0,
+            "total": 2.0010000000000003,
+            "poisson_lambda_home": 1.7968517199999998,
+            "poisson_lambda_away": 1.06134472,
+            "predicted_score": "1-1",
+            "neutral_ground": false,
+            "xg_used": false,
+            "odds_used": false,
+            "losilla_used": true,
+            "losilla_data": {
+                "jugados": {
+                    "1": 9.08,
+                    "X": 20.07,
+                    "2": 70.85
+                },
+                "probables": {
+                    "1": 18.02,
+                    "X": 23.4,
+                    "2": 58.58
+                },
+                "lae": {
+                    "1": 10.0,
+                    "X": 11.0,
+                    "2": 79.0
+                }
+            }
+        },
+        "predicted_score": "1-1",
+        "quiniela_match_number": 8,
+        "losilla_data": {
+            "jugados": {
+                "1": 9.08,
+                "X": 20.07,
+                "2": 70.85
+            },
+            "probables": {
+                "1": 18.02,
+                "X": 23.4,
+                "2": 58.58
+            },
+            "lae": {
+                "1": 10.0,
+                "X": 11.0,
+                "2": 79.0
             }
         }
     },
     {
         "match_info": {
             "home_team": "Burgos Club de Fútbol",
-            "away_team": "Córdoba",
-            "date": "2026-03-22T14:00:00"
+            "away_team": "Cádiz",
+            "date": "2026-12-07T16:15:00"
         },
         "prediction": "1",
-        "confidence": 39.77687933154641,
+        "confidence": 39.20207740223849,
         "probabilities": {
-            "home": 39.77687933154641,
-            "draw": 27.46994133690719,
-            "away": 32.753179331546406
+            "home": 39.20207740223849,
+            "draw": 28.48030726312489,
+            "away": 32.31761533463663
         },
+        "factors": {
+            "home_away": 1.47,
+            "away_performance": -0.4,
+            "form": 0.06,
+            "h2h": 0.0,
+            "rest_days": 0.0,
+            "importance": -1.34,
+            "importance_tension": 4.0,
+            "match_balance": 0.0,
+            "standings": 1.37,
+            "weather": 0.0,
+            "players": 0.0,
+            "total": 4.673,
+            "poisson_lambda_home": 1.501391936,
+            "poisson_lambda_away": 1.3884275199999998,
+            "predicted_score": "1-1",
+            "neutral_ground": false,
+            "xg_used": false,
+            "odds_used": false,
+            "losilla_used": true,
+            "losilla_data": {
+                "jugados": {
+                    "1": 34.52,
+                    "X": 23.22,
+                    "2": 42.26
+                },
+                "probables": {
+                    "1": 32.35,
+                    "X": 26.25,
+                    "2": 41.4
+                },
+                "lae": {
+                    "1": 45.0,
+                    "X": 26.0,
+                    "2": 29.0
+                }
+            }
+        },
+        "predicted_score": "1-1",
+        "quiniela_match_number": 9,
         "losilla_data": {
             "jugados": {
-                "1": 64.25,
-                "X": 26.13,
-                "2": 9.62
+                "1": 34.52,
+                "X": 23.22,
+                "2": 42.26
             },
             "probables": {
-                "1": 41.44,
-                "X": 30.16,
-                "2": 28.4
+                "1": 32.35,
+                "X": 26.25,
+                "2": 41.4
             },
             "lae": {
-                "1": 0.0,
-                "X": 0.0,
-                "2": 0.0
+                "1": 45.0,
+                "X": 26.0,
+                "2": 29.0
             }
         }
     },
     {
         "match_info": {
-            "home_team": "Mirandés",
-            "away_team": "Real Valladolid",
-            "date": "2026-03-22T16:15:00"
-        },
-        "prediction": "2",
-        "confidence": 37.7351043315464,
-        "probabilities": {
-            "home": 33.862954331546405,
-            "draw": 28.401941336907193,
-            "away": 37.7351043315464
-        },
-        "losilla_data": {
-            "jugados": {
-                "1": 24.04,
-                "X": 31.42,
-                "2": 44.54
-            },
-            "probables": {
-                "1": 33.41,
-                "X": 30.14,
-                "2": 36.45
-            },
-            "lae": {
-                "1": 0.0,
-                "X": 0.0,
-                "2": 0.0
-            }
-        }
-    },
-    {
-        "match_info": {
-            "home_team": "Las Palmas",
-            "away_team": "Sporting Gijón",
-            "date": "2026-03-22T18:30:00"
+            "home_team": "CD Castellón",
+            "away_team": "Almería",
+            "date": "2026-12-06T16:15:00"
         },
         "prediction": "1",
-        "confidence": 38.80317933154641,
+        "confidence": 42.38814859452661,
         "probabilities": {
-            "home": 38.80317933154641,
-            "draw": 29.05644133690719,
-            "away": 32.1403793315464
+            "home": 42.38814859452661,
+            "draw": 29.27815331516864,
+            "away": 28.33369809030475
         },
+        "factors": {
+            "home_away": 1.24,
+            "away_performance": 2.36,
+            "form": -0.63,
+            "h2h": 0.0,
+            "rest_days": 0.0,
+            "importance": 0.0,
+            "importance_tension": 4.0,
+            "match_balance": 0.83,
+            "standings": -0.2,
+            "weather": 0.0,
+            "players": 0.0,
+            "total": -2.1239999999999997,
+            "poisson_lambda_home": 1.7194845760000002,
+            "poisson_lambda_away": 1.327324192,
+            "predicted_score": "1-1",
+            "neutral_ground": false,
+            "xg_used": false,
+            "odds_used": false,
+            "losilla_used": true,
+            "losilla_data": {
+                "jugados": {
+                    "1": 43.94,
+                    "X": 28.66,
+                    "2": 27.4
+                },
+                "probables": {
+                    "1": 40.45,
+                    "X": 28.98,
+                    "2": 30.57
+                },
+                "lae": {
+                    "1": 39.0,
+                    "X": 29.0,
+                    "2": 32.0
+                }
+            }
+        },
+        "predicted_score": "1-1",
+        "quiniela_match_number": 10,
         "losilla_data": {
             "jugados": {
-                "1": 73.29,
-                "X": 17.41,
-                "2": 9.3
+                "1": 43.94,
+                "X": 28.66,
+                "2": 27.4
             },
             "probables": {
-                "1": 50.77,
-                "X": 27.76,
-                "2": 21.47
+                "1": 40.45,
+                "X": 28.98,
+                "2": 30.57
             },
             "lae": {
-                "1": 0.0,
-                "X": 0.0,
-                "2": 0.0
+                "1": 39.0,
+                "X": 29.0,
+                "2": 32.0
             }
         }
     },
     {
         "match_info": {
-            "home_team": "Real Madrid",
-            "away_team": "Atlético Madrid",
-            "date": "2026-03-22T21:00:00"
+            "home_team": "AD Ceuta",
+            "away_team": "Albacete Balompié",
+            "date": "2026-12-06T18:30:00"
         },
         "prediction": "2",
-        "confidence": 35.11088744887812,
+        "confidence": 53.62727822288442,
         "probabilities": {
-            "home": 34.67388744887813,
-            "draw": 30.21522510224376,
-            "away": 35.11088744887812
+            "home": 22.21968365358426,
+            "draw": 24.15303812353131,
+            "away": 53.62727822288442
         },
+        "factors": {
+            "home_away": -1.75,
+            "away_performance": -0.55,
+            "form": -5.1,
+            "h2h": 0.0,
+            "rest_days": 0.0,
+            "importance": 0.5,
+            "importance_tension": 4.0,
+            "match_balance": 0.38,
+            "standings": -0.71,
+            "weather": 0.0,
+            "players": 0.0,
+            "total": -6.805,
+            "poisson_lambda_home": 1.219848,
+            "poisson_lambda_away": 2.2946516,
+            "predicted_score": "1-2",
+            "neutral_ground": false,
+            "xg_used": false,
+            "odds_used": false,
+            "losilla_used": true,
+            "losilla_data": {
+                "jugados": {
+                    "1": 93.49,
+                    "X": 4.7,
+                    "2": 1.81
+                },
+                "probables": {
+                    "1": 75.27,
+                    "X": 15.34,
+                    "2": 9.39
+                },
+                "lae": {
+                    "1": 90.0,
+                    "X": 6.0,
+                    "2": 4.0
+                }
+            }
+        },
+        "predicted_score": "1-2",
+        "quiniela_match_number": 11,
         "losilla_data": {
             "jugados": {
-                "local_0": 2.45,
-                "local_1": 26.68,
-                "local_2": 47.78,
-                "local_M": 23.09,
-                "visit_0": 9.32,
-                "visit_1": 51.78,
-                "visit_2": 28.7,
-                "visit_M": 10.2
+                "1": 93.49,
+                "X": 4.7,
+                "2": 1.81
             },
             "probables": {
-                "local_0": 20.95,
-                "local_1": 32.75,
-                "local_2": 25.59,
-                "local_M": 20.71,
-                "visit_0": 33.9,
-                "visit_1": 36.67,
-                "visit_2": 19.83,
-                "visit_M": 9.6
+                "1": 75.27,
+                "X": 15.34,
+                "2": 9.39
             },
             "lae": {
-                "local_0": 0.0,
-                "local_1": 0.0,
-                "local_2": 0.0,
-                "local_M": 0.0,
-                "visit_0": 0.0,
-                "visit_1": 0.0,
-                "visit_2": 0.0,
-                "visit_M": 0.0
+                "1": 90.0,
+                "X": 6.0,
+                "2": 4.0
+            }
+        }
+    },
+    {
+        "match_info": {
+            "home_team": "Córdoba",
+            "away_team": "Las Palmas",
+            "date": "2026-12-07T18:30:00"
+        },
+        "prediction": "1",
+        "confidence": 57.32543205186914,
+        "probabilities": {
+            "home": 57.32543205186914,
+            "draw": 25.903595801757167,
+            "away": 16.7709721463737
+        },
+        "factors": {
+            "home_away": 1.6,
+            "away_performance": 1.64,
+            "form": 0.72,
+            "h2h": 0.0,
+            "rest_days": 0.0,
+            "importance": 0.0,
+            "importance_tension": 2.96,
+            "match_balance": 0.94,
+            "standings": 0.08,
+            "weather": 0.0,
+            "players": 0.0,
+            "total": 0.7360000000000002,
+            "poisson_lambda_home": 2.45204608,
+            "poisson_lambda_away": 1.5453366080000002,
+            "predicted_score": "2-1",
+            "neutral_ground": false,
+            "xg_used": false,
+            "odds_used": false,
+            "losilla_used": true,
+            "losilla_data": {
+                "jugados": {
+                    "1": 94.34,
+                    "X": 4.22,
+                    "2": 1.44
+                },
+                "probables": {
+                    "1": 82.33,
+                    "X": 12.44,
+                    "2": 5.23
+                },
+                "lae": {
+                    "1": 89.0,
+                    "X": 7.0,
+                    "2": 4.0
+                }
+            }
+        },
+        "predicted_score": "2-1",
+        "quiniela_match_number": 12,
+        "losilla_data": {
+            "jugados": {
+                "1": 94.34,
+                "X": 4.22,
+                "2": 1.44
+            },
+            "probables": {
+                "1": 82.33,
+                "X": 12.44,
+                "2": 5.23
+            },
+            "lae": {
+                "1": 89.0,
+                "X": 7.0,
+                "2": 4.0
+            }
+        }
+    },
+    {
+        "match_info": {
+            "home_team": "Sabadell",
+            "away_team": "Eibar",
+            "date": "2026-12-05T16:15:00"
+        },
+        "prediction": "2",
+        "confidence": 40.09550967972177,
+        "probabilities": {
+            "home": 31.69757974815796,
+            "draw": 28.206910572120268,
+            "away": 40.09550967972177
+        },
+        "factors": {
+            "home_away": 0.0,
+            "away_performance": 2.0,
+            "form": -1.2,
+            "h2h": 0.0,
+            "rest_days": 0.0,
+            "importance": -1.36,
+            "importance_tension": 1.36,
+            "match_balance": 0.31,
+            "standings": -0.81,
+            "weather": 0.0,
+            "players": 0.0,
+            "total": -5.665000000000001,
+            "poisson_lambda_home": 1.1811387199999999,
+            "poisson_lambda_away": 1.2159516599999998,
+            "predicted_score": "1-1",
+            "neutral_ground": false,
+            "xg_used": false,
+            "odds_used": false,
+            "losilla_used": true,
+            "losilla_data": {
+                "jugados": {
+                    "1": 25.47,
+                    "X": 21.8,
+                    "2": 52.73
+                },
+                "probables": {
+                    "1": 29.5,
+                    "X": 26.67,
+                    "2": 43.83
+                },
+                "lae": {
+                    "1": 19.0,
+                    "X": 25.0,
+                    "2": 56.0
+                }
+            }
+        },
+        "predicted_score": "1-1",
+        "quiniela_match_number": 13,
+        "losilla_data": {
+            "jugados": {
+                "1": 25.47,
+                "X": 21.8,
+                "2": 52.73
+            },
+            "probables": {
+                "1": 29.5,
+                "X": 26.67,
+                "2": 43.83
+            },
+            "lae": {
+                "1": 19.0,
+                "X": 25.0,
+                "2": 56.0
+            }
+        }
+    },
+    {
+        "match_info": {
+            "home_team": "Sporting Gijón",
+            "away_team": "Granada",
+            "date": "2026-12-06T18:30:00"
+        },
+        "prediction": "2",
+        "confidence": 56.93245468056233,
+        "probabilities": {
+            "home": 16.7099232285736,
+            "draw": 26.357622090864087,
+            "away": 56.93245468056233
+        },
+        "factors": {
+            "home_away": -0.29,
+            "away_performance": 1.64,
+            "form": -4.09,
+            "h2h": 0.0,
+            "rest_days": 0.0,
+            "importance": -1.9,
+            "importance_tension": 1.9,
+            "match_balance": 0.37,
+            "standings": -0.73,
+            "weather": 0.0,
+            "players": 0.0,
+            "total": -7.977,
+            "poisson_lambda_home": 1.0241304,
+            "poisson_lambda_away": 1.9959228000000002,
+            "predicted_score": "1-1",
+            "neutral_ground": false,
+            "xg_used": false,
+            "odds_used": false,
+            "losilla_used": true,
+            "losilla_data": {
+                "jugados": {
+                    "1": 45.5,
+                    "X": 27.48,
+                    "2": 27.02
+                },
+                "probables": {
+                    "1": 39.77,
+                    "X": 28.93,
+                    "2": 31.3
+                },
+                "lae": {
+                    "1": 58.0,
+                    "X": 24.0,
+                    "2": 18.0
+                }
+            }
+        },
+        "predicted_score": "1-1",
+        "quiniela_match_number": 14,
+        "losilla_data": {
+            "jugados": {
+                "1": 45.5,
+                "X": 27.48,
+                "2": 27.02
+            },
+            "probables": {
+                "1": 39.77,
+                "X": 28.93,
+                "2": 31.3
+            },
+            "lae": {
+                "1": 58.0,
+                "X": 24.0,
+                "2": 18.0
+            }
+        }
+    },
+    {
+        "match_info": {
+            "home_team": "Sevilla",
+            "away_team": "Málaga",
+            "date": "2026-12-07T21:00:00"
+        },
+        "prediction": "1",
+        "confidence": 69.3305113132891,
+        "probabilities": {
+            "home": 69.3305113132891,
+            "draw": 25.174418097706834,
+            "away": 5.495070589004061
+        },
+        "factors": {
+            "home_away": 0.0,
+            "away_performance": -1.2,
+            "form": 3.4,
+            "h2h": 0.0,
+            "rest_days": 0.0,
+            "importance": -2.7,
+            "importance_tension": 2.7,
+            "match_balance": 0.0,
+            "standings": 1.64,
+            "weather": 0.0,
+            "players": 0.0,
+            "total": 6.67,
+            "poisson_lambda_home": 2.2960667999999997,
+            "poisson_lambda_away": 0.8507663999999999,
+            "predicted_score": "2-0",
+            "neutral_ground": false,
+            "xg_used": false,
+            "odds_used": false,
+            "losilla_used": true,
+            "losilla_data": {
+                "jugados": {
+                    "local_0": 6.25,
+                    "local_1": 37.98,
+                    "local_2": 31.41,
+                    "local_M": 24.36,
+                    "visit_0": 4.83,
+                    "visit_1": 35.34,
+                    "visit_2": 22.63,
+                    "visit_M": 37.2
+                },
+                "probables": {
+                    "local_0": 28.23,
+                    "local_1": 35.7,
+                    "local_2": 22.58,
+                    "local_M": 13.49,
+                    "visit_0": 23.01,
+                    "visit_1": 33.81,
+                    "visit_2": 24.84,
+                    "visit_M": 18.34
+                },
+                "lae": {
+                    "local_0": 6.0,
+                    "local_1": 34.0,
+                    "local_2": 38.0,
+                    "local_M": 22.0,
+                    "visit_0": 7.0,
+                    "visit_1": 30.0,
+                    "visit_2": 29.0,
+                    "visit_M": 34.0
+                }
+            }
+        },
+        "predicted_score": "2-0",
+        "quiniela_match_number": 15,
+        "losilla_data": {
+            "jugados": {
+                "local_0": 6.25,
+                "local_1": 37.98,
+                "local_2": 31.41,
+                "local_M": 24.36,
+                "visit_0": 4.83,
+                "visit_1": 35.34,
+                "visit_2": 22.63,
+                "visit_M": 37.2
+            },
+            "probables": {
+                "local_0": 28.23,
+                "local_1": 35.7,
+                "local_2": 22.58,
+                "local_M": 13.49,
+                "visit_0": 23.01,
+                "visit_1": 33.81,
+                "visit_2": 24.84,
+                "visit_M": 18.34
+            },
+            "lae": {
+                "local_0": 6.0,
+                "local_1": 34.0,
+                "local_2": 38.0,
+                "local_M": 22.0,
+                "visit_0": 7.0,
+                "visit_1": 30.0,
+                "visit_2": 29.0,
+                "visit_M": 34.0
             }
         }
     }

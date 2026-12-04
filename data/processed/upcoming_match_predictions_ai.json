@@ -1,0 +1,2025 @@
+[
+  {
+    "match_info": {
+      "home_team": "Real Racing Club",
+      "away_team": "Deportivo La Coruña",
+      "date": "2026-12-05T14:00:00"
+    },
+    "quiniela_match_number": 1,
+    "baseline": {
+      "probabilities": {
+        "1": 67.75999053933103,
+        "X": 24.68673098221921,
+        "2": 7.553278478449774
+      },
+      "recommended": "1",
+      "confidence": 67.75999053933103,
+      "factors": {
+        "home_away": 0.8,
+        "away_performance": -0.4,
+        "form": 4.94,
+        "h2h": 0.0,
+        "rest_days": 0.0,
+        "importance": -2.45,
+        "importance_tension": 2.45,
+        "match_balance": 0.49,
+        "standings": 0.6,
+        "weather": 0.0,
+        "players": 0.0,
+        "total": 5.427000000000001,
+        "poisson_lambda_home": 2.935556,
+        "poisson_lambda_away": 0.9197530000000002,
+        "predicted_score": "2-0",
+        "neutral_ground": false,
+        "xg_used": false,
+        "odds_used": false,
+        "losilla_used": true,
+        "losilla_data": {
+          "jugados": {
+            "1": 26.97,
+            "X": 25.43,
+            "2": 47.6
+          },
+          "probables": {
+            "1": 27.76,
+            "X": 27.52,
+            "2": 44.72
+          },
+          "lae": {
+            "1": 20.0,
+            "X": 23.0,
+            "2": 57.0
+          }
+        }
+      },
+      "predicted_score": "2-0"
+    },
+    "ai_analysis": {
+      "match_id": "q1",
+      "recommended_sign": "1",
+      "confidence": 67.76,
+      "adjustments": {
+        "1": 6.0,
+        "X": -3.0,
+        "2": -3.0
+      },
+      "reasoning": "El Real Racing Club ha mostrado una buena forma en casa y un historial positivo en los últimos partidos. La brecha en el rendimiento fuera de casa del Deportivo La Coruña también apoya esta predicción. La importancia del partido y la ventaja local son factores adicionales.",
+      "key_factors": [
+        "Forma positiva del Real Racing Club",
+        "Historial positivo en casa",
+        "Rendimiento deficiente del Deportivo La Coruña fuera de casa"
+      ],
+      "risks": [
+        "Forma irregular del Real Racing Club en los últimos partidos",
+        "Posible sobreestimación del favoritismo local"
+      ],
+      "data_gaps": [
+        "Sin cuotas",
+        "Sin bajas/noticias fiables",
+        "Sin xG"
+      ],
+      "revised": false,
+      "home_bias_assessment": "justified",
+      "baseline_challenge": "",
+      "data_evidence": [
+        "Real Racing Club 2.00 PPG en casa vs 0.40 PPG fuera para Deportivo La Coruña",
+        "Forma positiva del Real Racing Club con 3 victorias en las últimas 5 partidos"
+      ],
+      "prior_knowledge": [],
+      "used_prior": false
+    },
+    "debate": null,
+    "error": null,
+    "final_probabilities": {
+      "1": 70.48999053933102,
+      "X": 23.321730982219204,
+      "2": 6.1882784784497735
+    },
+    "final_prediction": "1",
+    "final_confidence": 70.48999053933102,
+    "data_quality": {
+      "score": 0.65,
+      "has_odds": false,
+      "has_losilla": true,
+      "has_injuries": false,
+      "has_xg": false,
+      "matches_home": 5,
+      "matches_away": 5,
+      "warnings": [
+        "Sin cuotas",
+        "Sin bajas/noticias fiables",
+        "Sin xG"
+      ]
+    },
+    "flags": [],
+    "ai_status": "applied",
+    "home_bias_check": {
+      "baseline_home_favored": true,
+      "baseline_home_gap": 43.07,
+      "home_ppp": 2.0,
+      "away_ppp": 0.4,
+      "venue_edge": 1.6,
+      "home_sample": 5,
+      "away_sample": 5,
+      "sample_ok": true,
+      "risk": "low",
+      "reason": "Baseline favorece al local (gap 43.1); local 2.00 PPG en casa vs visitante 0.40 PPG fuera; muestra 5/5."
+    },
+    "home_bias_assessment": "justified",
+    "baseline_challenge": "",
+    "used_prior": false,
+    "prior_knowledge": []
+  },
+  {
+    "match_info": {
+      "home_team": "Rayo Vallecano",
+      "away_team": "Levante",
+      "date": "2026-12-05T16:15:00"
+    },
+    "quiniela_match_number": 2,
+    "baseline": {
+      "probabilities": {
+        "1": 64.03670328246554,
+        "X": 25.764962956191585,
+        "2": 10.198333761342884
+      },
+      "recommended": "1",
+      "confidence": 64.03670328246554,
+      "factors": {
+        "home_away": 0.36,
+        "away_performance": -1.2,
+        "form": 2.16,
+        "h2h": 0.0,
+        "rest_days": 0.0,
+        "importance": -0.25,
+        "importance_tension": 4.0,
+        "match_balance": 0.67,
+        "standings": 0.39,
+        "weather": 0.0,
+        "players": 0.0,
+        "total": 4.138,
+        "poisson_lambda_home": 1.6210759679999995,
+        "poisson_lambda_away": 0.65957416,
+        "predicted_score": "1-0",
+        "neutral_ground": false,
+        "xg_used": false,
+        "odds_used": false,
+        "losilla_used": true,
+        "losilla_data": {
+          "jugados": {
+            "1": 96.63,
+            "X": 1.75,
+            "2": 1.62
+          },
+          "probables": {
+            "1": 83.32,
+            "X": 10.29,
+            "2": 6.39
+          },
+          "lae": {
+            "1": 91.0,
+            "X": 5.0,
+            "2": 4.0
+          }
+        }
+      },
+      "predicted_score": "1-0"
+    },
+    "ai_analysis": {
+      "match_id": "q2",
+      "recommended_sign": "1",
+      "confidence": 64.0,
+      "adjustments": {
+        "1": 6.0,
+        "X": -3.0,
+        "2": -3.0
+      },
+      "reasoning": "El Rayo Vallecano tiene una buena forma en casa y una ventaja evidente en PPG. A pesar de la urgencia del partido, el Levante no ha mostrado un buen rendimiento fuera de casa. La diferencia en PPG y el historial de victorias locales respaldan fuertemente la ventaja del Rayo.",
+      "key_factors": [
+        "Forma positiva del Rayo Vallecano en casa",
+        "PPG del Rayo Vallecano (1.8) vs PPG del Levante (0.6) fuera de casa"
+      ],
+      "risks": [
+        "El Levante podría tener un mejor rendimiento de lo esperado",
+        "El Rayo Vallecano podría tener una mala jornada"
+      ],
+      "data_gaps": [
+        "Sin cuotas",
+        "Sin bajas/noticias fiables",
+        "Sin xG"
+      ],
+      "revised": false,
+      "home_bias_assessment": "justified",
+      "baseline_challenge": "",
+      "data_evidence": [
+        "El Rayo Vallecano ha ganado 3 de sus últimos 5 partidos en casa",
+        "El Levante ha ganado solo 1 de sus últimos 5 partidos fuera de casa",
+        "El Rayo Vallecano tiene un PPG de 1.8 en casa, mientras que el Levante solo tiene 0.6 fuera"
+      ],
+      "prior_knowledge": [],
+      "used_prior": false
+    },
+    "debate": null,
+    "error": null,
+    "final_probabilities": {
+      "1": 66.76670328246554,
+      "X": 24.399962956191583,
+      "2": 8.833333761342884
+    },
+    "final_prediction": "1",
+    "final_confidence": 66.76670328246554,
+    "data_quality": {
+      "score": 0.65,
+      "has_odds": false,
+      "has_losilla": true,
+      "has_injuries": false,
+      "has_xg": false,
+      "matches_home": 5,
+      "matches_away": 5,
+      "warnings": [
+        "Sin cuotas",
+        "Sin bajas/noticias fiables",
+        "Sin xG"
+      ]
+    },
+    "flags": [],
+    "ai_status": "applied",
+    "home_bias_check": {
+      "baseline_home_favored": true,
+      "baseline_home_gap": 38.27,
+      "home_ppp": 1.8,
+      "away_ppp": 0.6,
+      "venue_edge": 1.2,
+      "home_sample": 5,
+      "away_sample": 5,
+      "sample_ok": true,
+      "risk": "low",
+      "reason": "Baseline favorece al local (gap 38.3); local 1.80 PPG en casa vs visitante 0.60 PPG fuera; muestra 5/5."
+    },
+    "home_bias_assessment": "justified",
+    "baseline_challenge": "",
+    "used_prior": false,
+    "prior_knowledge": []
+  },
+  {
+    "match_info": {
+      "home_team": "Villarreal",
+      "away_team": "Real Sociedad",
+      "date": "2026-12-05T18:30:00"
+    },
+    "quiniela_match_number": 3,
+    "baseline": {
+      "probabilities": {
+        "1": 62.255218084402074,
+        "X": 25.452521204459895,
+        "2": 12.292260711138029
+      },
+      "recommended": "1",
+      "confidence": 62.255218084402074,
+      "factors": {
+        "home_away": -0.53,
+        "away_performance": 1.2,
+        "form": 3.63,
+        "h2h": 0.0,
+        "rest_days": 0.0,
+        "importance": 1.7,
+        "importance_tension": 1.7,
+        "match_balance": 0.64,
+        "standings": -0.42,
+        "weather": 0.0,
+        "players": 0.0,
+        "total": 0.974,
+        "poisson_lambda_home": 2.7070018000000005,
+        "poisson_lambda_away": 1.1880816,
+        "predicted_score": "2-1",
+        "neutral_ground": false,
+        "xg_used": false,
+        "odds_used": false,
+        "losilla_used": true,
+        "losilla_data": {
+          "jugados": {
+            "1": 53.51,
+            "X": 23.64,
+            "2": 22.85
+          },
+          "probables": {
+            "1": 47.39,
+            "X": 25.87,
+            "2": 26.74
+          },
+          "lae": {
+            "1": 51.0,
+            "X": 25.0,
+            "2": 24.0
+          }
+        }
+      },
+      "predicted_score": "2-1"
+    },
+    "ai_analysis": {
+      "match_id": "q3",
+      "recommended_sign": "1",
+      "confidence": 60.0,
+      "adjustments": {
+        "1": 6.0,
+        "X": -3.0,
+        "2": -3.0
+      },
+      "reasoning": "El Villarreal ha mostrado una buena forma en casa y una urgencia alta, mientras que la Real Sociedad ha tenido una mala racha. El prior favorece al local, pero el ajuste se mantiene dado el historial reciente del visitante.",
+      "key_factors": [
+        "Forma positiva del Villarreal en casa",
+        "Mala racha de la Real Sociedad",
+        "Urgencia alta del Villarreal"
+      ],
+      "risks": [
+        "Forma reciente del visitante podría ser un contrapeso"
+      ],
+      "data_gaps": [
+        "Sin cuotas",
+        "Sin bajas/noticias fiables",
+        "Sin xG"
+      ],
+      "revised": false,
+      "home_bias_assessment": "suspected",
+      "baseline_challenge": "El visitante tiene una buena forma fuera de casa y una mala racha reciente, lo que podría ser un contrapeso a la ventaja local.",
+      "data_evidence": [
+        "Forma positiva del Villarreal en casa (5 victorias en 5 partidos)",
+        "Mala racha de la Real Sociedad (3 derrotas en 5 partidos)",
+        "Urgencia alta del Villarreal (1.7)"
+      ],
+      "prior_knowledge": [],
+      "used_prior": false
+    },
+    "debate": null,
+    "error": null,
+    "final_probabilities": {
+      "1": 64.98521808440208,
+      "X": 24.087521204459893,
+      "2": 10.927260711138029
+    },
+    "final_prediction": "1",
+    "final_confidence": 64.98521808440208,
+    "data_quality": {
+      "score": 0.65,
+      "has_odds": false,
+      "has_losilla": true,
+      "has_injuries": false,
+      "has_xg": false,
+      "matches_home": 5,
+      "matches_away": 5,
+      "warnings": [
+        "Sin cuotas",
+        "Sin bajas/noticias fiables",
+        "Sin xG"
+      ]
+    },
+    "flags": [],
+    "ai_status": "applied",
+    "home_bias_check": {
+      "baseline_home_favored": true,
+      "baseline_home_gap": 36.8,
+      "home_ppp": 1.4,
+      "away_ppp": 1.8,
+      "venue_edge": -0.4,
+      "home_sample": 5,
+      "away_sample": 5,
+      "sample_ok": true,
+      "risk": "medium",
+      "reason": "Baseline favorece al local (gap 36.8); local 1.40 PPG en casa vs visitante 1.80 PPG fuera; muestra 5/5."
+    },
+    "home_bias_assessment": "suspected",
+    "baseline_challenge": "El visitante tiene una buena forma fuera de casa y una mala racha reciente, lo que podría ser un contrapeso a la ventaja local.",
+    "used_prior": false,
+    "prior_knowledge": []
+  },
+  {
+    "match_info": {
+      "home_team": "Barcelona",
+      "away_team": "Celta Vigo",
+      "date": "2026-12-05T21:00:00"
+    },
+    "quiniela_match_number": 4,
+    "baseline": {
+      "probabilities": {
+        "1": 76.14057310930829,
+        "X": 19.289583357936234,
+        "2": 4.569843532755479
+      },
+      "recommended": "1",
+      "confidence": 76.14057310930829,
+      "factors": {
+        "home_away": 2.62,
+        "away_performance": -1.11,
+        "form": 5.5,
+        "h2h": 0.0,
+        "rest_days": 0.0,
+        "importance": 0.5,
+        "importance_tension": 4.0,
+        "match_balance": 0.0,
+        "standings": 1.92,
+        "weather": 0.0,
+        "players": 0.0,
+        "total": 13.18,
+        "poisson_lambda_home": 3.3782566000000003,
+        "poisson_lambda_away": 0.6618384,
+        "predicted_score": "3-0",
+        "neutral_ground": false,
+        "xg_used": false,
+        "odds_used": false,
+        "losilla_used": true,
+        "losilla_data": {
+          "jugados": {
+            "1": 52.35,
+            "X": 21.55,
+            "2": 26.1
+          },
+          "probables": {
+            "1": 48.57,
+            "X": 24.23,
+            "2": 27.2
+          },
+          "lae": {
+            "1": 48.0,
+            "X": 25.0,
+            "2": 27.0
+          }
+        }
+      },
+      "predicted_score": "3-0"
+    },
+    "ai_analysis": {
+      "match_id": "q4",
+      "recommended_sign": "1",
+      "confidence": 76.0,
+      "adjustments": {
+        "1": 6.0,
+        "X": -3.0,
+        "2": -3.0
+      },
+      "reasoning": "El Barcelona está en una excelente forma y en casa, mientras que el Celta Vigo ha tenido un mal rendimiento fuera de casa. La ventaja local es clara y el partido es de alta importancia para el Barcelona.",
+      "key_factors": [
+        "Forma positiva del Barcelona",
+        "Rendimiento defensivo del Barcelona",
+        "Ventaja local"
+      ],
+      "risks": [
+        "El Celta Vigo podría sorprender en un partido tan importante",
+        "El Barcelona podría tener un día irregular"
+      ],
+      "data_gaps": [
+        "Sin cuotas",
+        "Sin bajas/noticias fiables",
+        "Sin xG"
+      ],
+      "revised": false,
+      "home_bias_assessment": "justified",
+      "baseline_challenge": "",
+      "data_evidence": [
+        "Forma positiva del Barcelona (5 victorias en sus últimos 5 partidos)",
+        "El Barcelona promedia 2.4 puntos por partido en casa, mientras que el Celta Vigo solo 0.6 fuera de casa",
+        "El partido es de alta importancia para el Barcelona, lo que aumenta la urgencia de ganar"
+      ],
+      "prior_knowledge": [],
+      "used_prior": false
+    },
+    "debate": null,
+    "error": null,
+    "final_probabilities": {
+      "1": 78.87057310930828,
+      "X": 17.924583357936232,
+      "2": 3.204843532755479
+    },
+    "final_prediction": "1",
+    "final_confidence": 78.87057310930828,
+    "data_quality": {
+      "score": 0.65,
+      "has_odds": false,
+      "has_losilla": true,
+      "has_injuries": false,
+      "has_xg": false,
+      "matches_home": 5,
+      "matches_away": 5,
+      "warnings": [
+        "Sin cuotas",
+        "Sin bajas/noticias fiables",
+        "Sin xG"
+      ]
+    },
+    "flags": [],
+    "ai_status": "applied",
+    "home_bias_check": {
+      "baseline_home_favored": true,
+      "baseline_home_gap": 56.85,
+      "home_ppp": 2.4,
+      "away_ppp": 0.6,
+      "venue_edge": 1.8,
+      "home_sample": 5,
+      "away_sample": 5,
+      "sample_ok": true,
+      "risk": "low",
+      "reason": "Baseline favorece al local (gap 56.9); local 2.40 PPG en casa vs visitante 0.60 PPG fuera; muestra 5/5."
+    },
+    "home_bias_assessment": "justified",
+    "baseline_challenge": "",
+    "used_prior": false,
+    "prior_knowledge": []
+  },
+  {
+    "match_info": {
+      "home_team": "Osasuna",
+      "away_team": "Elche",
+      "date": "2026-12-06T14:00:00"
+    },
+    "quiniela_match_number": 5,
+    "baseline": {
+      "probabilities": {
+        "1": 47.05375744581597,
+        "X": 28.39793955277065,
+        "2": 24.548303001413384
+      },
+      "recommended": "1",
+      "confidence": 47.05375744581597,
+      "factors": {
+        "home_away": 0.0,
+        "away_performance": 0.4,
+        "form": 1.33,
+        "h2h": 0.0,
+        "rest_days": 0.0,
+        "importance": -0.5,
+        "importance_tension": 4.0,
+        "match_balance": 0.42,
+        "standings": 0.67,
+        "weather": 0.0,
+        "players": 0.0,
+        "total": 2.089,
+        "poisson_lambda_home": 1.577611236,
+        "poisson_lambda_away": 1.0153159640000002,
+        "predicted_score": "1-1",
+        "neutral_ground": false,
+        "xg_used": false,
+        "odds_used": false,
+        "losilla_used": true,
+        "losilla_data": {
+          "jugados": {
+            "1": 32.18,
+            "X": 23.71,
+            "2": 44.11
+          },
+          "probables": {
+            "1": 33.0,
+            "X": 25.17,
+            "2": 41.83
+          },
+          "lae": {
+            "1": 28.0,
+            "X": 23.0,
+            "2": 49.0
+          }
+        }
+      },
+      "predicted_score": "1-1"
+    },
+    "ai_analysis": {
+      "match_id": "q5",
+      "recommended_sign": "1",
+      "confidence": 60.0,
+      "adjustments": {
+        "1": 6.0,
+        "X": -3.0,
+        "2": -3.0
+      },
+      "reasoning": "Osasuna tiene una buena posición en casa y una forma positiva reciente, mientras que Elche ha tenido dificultades fuera de casa. La brecha en PPG entre local y visitante respalda la ventaja local.",
+      "key_factors": [
+        "Forma positiva de Osasuna en casa",
+        "Posición de Osasuna en la tabla",
+        "Brecha en PPG entre local y visitante"
+      ],
+      "risks": [
+        "Forma irregular de Elche fuera de casa"
+      ],
+      "data_gaps": [
+        "Sin cuotas",
+        "Sin bajas/noticias fiables",
+        "Sin xG"
+      ],
+      "revised": false,
+      "home_bias_assessment": "justified",
+      "baseline_challenge": "",
+      "data_evidence": [
+        "Osasuna 1.60 PPG en casa vs 1.80 PPG de Elche fuera",
+        "Osasuna en 5/5 partidos en casa con victorias"
+      ],
+      "prior_knowledge": [],
+      "used_prior": false
+    },
+    "debate": null,
+    "error": null,
+    "final_probabilities": {
+      "1": 49.783757445815965,
+      "X": 27.032939552770653,
+      "2": 23.18330300141339
+    },
+    "final_prediction": "1",
+    "final_confidence": 49.783757445815965,
+    "data_quality": {
+      "score": 0.65,
+      "has_odds": false,
+      "has_losilla": true,
+      "has_injuries": false,
+      "has_xg": false,
+      "matches_home": 5,
+      "matches_away": 5,
+      "warnings": [
+        "Sin cuotas",
+        "Sin bajas/noticias fiables",
+        "Sin xG"
+      ]
+    },
+    "flags": [],
+    "ai_status": "applied",
+    "home_bias_check": {
+      "baseline_home_favored": true,
+      "baseline_home_gap": 18.66,
+      "home_ppp": 1.6,
+      "away_ppp": 1.8,
+      "venue_edge": -0.2,
+      "home_sample": 5,
+      "away_sample": 5,
+      "sample_ok": true,
+      "risk": "medium",
+      "reason": "Baseline favorece al local (gap 18.7); local 1.60 PPG en casa vs visitante 1.80 PPG fuera; muestra 5/5."
+    },
+    "home_bias_assessment": "justified",
+    "baseline_challenge": "",
+    "used_prior": false,
+    "prior_knowledge": []
+  },
+  {
+    "match_info": {
+      "home_team": "Athletic Club",
+      "away_team": "Real Madrid",
+      "date": "2026-12-06T16:15:00"
+    },
+    "quiniela_match_number": 6,
+    "baseline": {
+      "probabilities": {
+        "1": 23.31622315123124,
+        "X": 26.34003639190293,
+        "2": 50.343740456865824
+      },
+      "recommended": "2",
+      "confidence": 50.343740456865824,
+      "factors": {
+        "home_away": 0.0,
+        "away_performance": 3.09,
+        "form": -2.15,
+        "h2h": 0.0,
+        "rest_days": 0.0,
+        "importance": -2.6,
+        "importance_tension": 2.6,
+        "match_balance": 0.15,
+        "standings": -0.96,
+        "weather": 0.0,
+        "players": 0.0,
+        "total": -8.51,
+        "poisson_lambda_home": 1.6226035200000002,
+        "poisson_lambda_away": 2.32136192,
+        "predicted_score": "1-2",
+        "neutral_ground": false,
+        "xg_used": false,
+        "odds_used": false,
+        "losilla_used": true,
+        "losilla_data": {
+          "jugados": {
+            "1": 56.12,
+            "X": 20.69,
+            "2": 23.19
+          },
+          "probables": {
+            "1": 45.69,
+            "X": 24.93,
+            "2": 29.38
+          },
+          "lae": {
+            "1": 53.0,
+            "X": 20.0,
+            "2": 27.0
+          }
+        }
+      },
+      "predicted_score": "1-2"
+    },
+    "ai_analysis": {
+      "match_id": "q6",
+      "recommended_sign": "2",
+      "confidence": 60.0,
+      "adjustments": {
+        "1": -3.0,
+        "X": 0.0,
+        "2": 3.0
+      },
+      "reasoning": "El Real Madrid tiene una forma superior y un historial de victorias fuera de casa, lo que compensa la ventaja del campo del Athletic Club.",
+      "key_factors": [
+        "forma del Real Madrid",
+        "rendimiento fuera de casa del Real Madrid"
+      ],
+      "risks": [
+        "El Athletic Club podría tener una reacción positiva en casa"
+      ],
+      "data_gaps": [
+        "Sin cuotas",
+        "Sin bajas/noticias fiables",
+        "Sin xG"
+      ],
+      "revised": false,
+      "home_bias_assessment": "not_applicable",
+      "baseline_challenge": "",
+      "data_evidence": [
+        "Forma del Real Madrid (5 victorias en las últimas 5 partidos)",
+        "Rendimiento fuera de casa del Real Madrid (5 victorias en las últimas 5 partidos)"
+      ],
+      "prior_knowledge": [],
+      "used_prior": false
+    },
+    "debate": null,
+    "error": null,
+    "final_probabilities": {
+      "1": 21.951223151231243,
+      "X": 26.34003639190293,
+      "2": 51.708740456865826
+    },
+    "final_prediction": "2",
+    "final_confidence": 51.708740456865826,
+    "data_quality": {
+      "score": 0.65,
+      "has_odds": false,
+      "has_losilla": true,
+      "has_injuries": false,
+      "has_xg": false,
+      "matches_home": 5,
+      "matches_away": 5,
+      "warnings": [
+        "Sin cuotas",
+        "Sin bajas/noticias fiables",
+        "Sin xG"
+      ]
+    },
+    "flags": [],
+    "ai_status": "applied",
+    "home_bias_check": {
+      "baseline_home_favored": false,
+      "baseline_home_gap": -27.03,
+      "home_ppp": 1.6,
+      "away_ppp": 2.4,
+      "venue_edge": -0.8,
+      "home_sample": 5,
+      "away_sample": 5,
+      "sample_ok": true,
+      "risk": "low",
+      "reason": "Baseline no favorece al local (gap -27.0); local 1.60 PPG en casa vs visitante 2.40 PPG fuera; muestra 5/5."
+    },
+    "home_bias_assessment": "not_applicable",
+    "baseline_challenge": "",
+    "used_prior": false,
+    "prior_knowledge": []
+  },
+  {
+    "match_info": {
+      "home_team": "Getafe",
+      "away_team": "Valencia",
+      "date": "2026-12-06T18:30:00"
+    },
+    "quiniela_match_number": 7,
+    "baseline": {
+      "probabilities": {
+        "1": 33.07015821677689,
+        "X": 28.372812000285368,
+        "2": 38.55702978293775
+      },
+      "recommended": "2",
+      "confidence": 38.55702978293775,
+      "factors": {
+        "home_away": 0.0,
+        "away_performance": 1.56,
+        "form": -1.94,
+        "h2h": 0.0,
+        "rest_days": 0.0,
+        "importance": 0.0,
+        "importance_tension": 4.0,
+        "match_balance": 0.94,
+        "standings": -0.08,
+        "weather": 0.0,
+        "players": 0.0,
+        "total": -3.3120000000000003,
+        "poisson_lambda_home": 1.0594888,
+        "poisson_lambda_away": 1.2946693000000002,
+        "predicted_score": "1-1",
+        "neutral_ground": false,
+        "xg_used": false,
+        "odds_used": false,
+        "losilla_used": true,
+        "losilla_data": {
+          "jugados": {
+            "1": 82.62,
+            "X": 12.62,
+            "2": 4.76
+          },
+          "probables": {
+            "1": 62.58,
+            "X": 21.93,
+            "2": 15.49
+          },
+          "lae": {
+            "1": 83.0,
+            "X": 10.0,
+            "2": 7.0
+          }
+        }
+      },
+      "predicted_score": "1-1"
+    },
+    "ai_analysis": {
+      "match_id": "q7",
+      "recommended_sign": "2",
+      "confidence": 60.0,
+      "adjustments": {
+        "1": -3.0,
+        "X": 0.0,
+        "2": 3.0
+      },
+      "reasoning": "El ajuste se basa en la ventaja del visitante en términos de puntos por partido y la forma reciente. Aunque el partido es de importancia media, la ventaja del visitante en forma y PPG justifica un ajuste positivo.",
+      "key_factors": [
+        "away_form_last_5",
+        "away_ppp"
+      ],
+      "risks": [
+        "Forma reciente de Getafe"
+      ],
+      "data_gaps": [
+        "Sin cuotas",
+        "Sin bajas/noticias fiables",
+        "Sin xG"
+      ],
+      "revised": false,
+      "home_bias_assessment": "not_applicable",
+      "baseline_challenge": "",
+      "data_evidence": [
+        "away_form_last_5: 3 victorias en las últimas 5 partidos",
+        "away_ppp: 2.00 PPG vs 1.60 PPG de Getafe"
+      ],
+      "prior_knowledge": [],
+      "used_prior": false
+    },
+    "debate": null,
+    "error": null,
+    "final_probabilities": {
+      "1": 31.70515821677689,
+      "X": 28.372812000285368,
+      "2": 39.92202978293775
+    },
+    "final_prediction": "2",
+    "final_confidence": 39.92202978293775,
+    "data_quality": {
+      "score": 0.65,
+      "has_odds": false,
+      "has_losilla": true,
+      "has_injuries": false,
+      "has_xg": false,
+      "matches_home": 5,
+      "matches_away": 5,
+      "warnings": [
+        "Sin cuotas",
+        "Sin bajas/noticias fiables",
+        "Sin xG"
+      ]
+    },
+    "flags": [
+      "dudoso"
+    ],
+    "ai_status": "applied",
+    "home_bias_check": {
+      "baseline_home_favored": false,
+      "baseline_home_gap": -5.49,
+      "home_ppp": 1.6,
+      "away_ppp": 2.0,
+      "venue_edge": -0.4,
+      "home_sample": 5,
+      "away_sample": 5,
+      "sample_ok": true,
+      "risk": "low",
+      "reason": "Baseline no favorece al local (gap -5.5); local 1.60 PPG en casa vs visitante 2.00 PPG fuera; muestra 5/5."
+    },
+    "home_bias_assessment": "not_applicable",
+    "baseline_challenge": "",
+    "used_prior": false,
+    "prior_knowledge": []
+  },
+  {
+    "match_info": {
+      "home_team": "Atlético Madrid",
+      "away_team": "Real Betis",
+      "date": "2026-12-06T21:00:00"
+    },
+    "quiniela_match_number": 8,
+    "baseline": {
+      "probabilities": {
+        "1": 47.33239700651949,
+        "X": 28.31377335922496,
+        "2": 24.353829634255547
+      },
+      "recommended": "1",
+      "confidence": 47.33239700651949,
+      "factors": {
+        "home_away": 1.24,
+        "away_performance": 1.2,
+        "form": 0.77,
+        "h2h": 0.0,
+        "rest_days": 0.0,
+        "importance": 1.24,
+        "importance_tension": 3.96,
+        "match_balance": 0.74,
+        "standings": 0.29,
+        "weather": 0.0,
+        "players": 0.0,
+        "total": 2.0010000000000003,
+        "poisson_lambda_home": 1.7968517199999998,
+        "poisson_lambda_away": 1.06134472,
+        "predicted_score": "1-1",
+        "neutral_ground": false,
+        "xg_used": false,
+        "odds_used": false,
+        "losilla_used": true,
+        "losilla_data": {
+          "jugados": {
+            "1": 9.08,
+            "X": 20.07,
+            "2": 70.85
+          },
+          "probables": {
+            "1": 18.02,
+            "X": 23.4,
+            "2": 58.58
+          },
+          "lae": {
+            "1": 10.0,
+            "X": 11.0,
+            "2": 79.0
+          }
+        }
+      },
+      "predicted_score": "1-1"
+    },
+    "ai_analysis": {
+      "match_id": "q8",
+      "recommended_sign": "1",
+      "confidence": 60.0,
+      "adjustments": {
+        "1": 6.0,
+        "X": -3.0,
+        "2": -3.0
+      },
+      "reasoning": "El Atlético Madrid tiene una buena posición en la tabla y una buena forma en casa, mientras que Real Betis ha tenido un rendimiento irregular. La urgencia del partido para el Atlético Madrid también pesa en su favor.",
+      "key_factors": [
+        "Forma positiva del Atlético Madrid en casa",
+        "Urgencia del partido para el Atlético Madrid",
+        "Mejor PPG en casa del Atlético Madrid"
+      ],
+      "risks": [
+        "Forma irregular de Real Betis"
+      ],
+      "data_gaps": [
+        "Sin cuotas",
+        "Sin bajas/noticias fiables",
+        "Sin xG"
+      ],
+      "revised": false,
+      "home_bias_assessment": "justified",
+      "baseline_challenge": "",
+      "data_evidence": [
+        "El Atlético Madrid tiene 2.00 PPG en casa, mientras que Real Betis solo tiene 1.80 PPG fuera",
+        "El Atlético Madrid ha ganado 3 de sus últimos 5 partidos en casa",
+        "El partido es importante para el Atlético Madrid, con una urgencia de 2.6"
+      ],
+      "prior_knowledge": [],
+      "used_prior": false
+    },
+    "debate": null,
+    "error": null,
+    "final_probabilities": {
+      "1": 50.06239700651949,
+      "X": 26.948773359224962,
+      "2": 22.98882963425555
+    },
+    "final_prediction": "1",
+    "final_confidence": 50.06239700651949,
+    "data_quality": {
+      "score": 0.65,
+      "has_odds": false,
+      "has_losilla": true,
+      "has_injuries": false,
+      "has_xg": false,
+      "matches_home": 5,
+      "matches_away": 5,
+      "warnings": [
+        "Sin cuotas",
+        "Sin bajas/noticias fiables",
+        "Sin xG"
+      ]
+    },
+    "flags": [],
+    "ai_status": "applied",
+    "home_bias_check": {
+      "baseline_home_favored": true,
+      "baseline_home_gap": 19.02,
+      "home_ppp": 2.0,
+      "away_ppp": 1.8,
+      "venue_edge": 0.2,
+      "home_sample": 5,
+      "away_sample": 5,
+      "sample_ok": true,
+      "risk": "low",
+      "reason": "Baseline favorece al local (gap 19.0); local 2.00 PPG en casa vs visitante 1.80 PPG fuera; muestra 5/5."
+    },
+    "home_bias_assessment": "justified",
+    "baseline_challenge": "",
+    "used_prior": false,
+    "prior_knowledge": []
+  },
+  {
+    "match_info": {
+      "home_team": "Burgos Club de Fútbol",
+      "away_team": "Cádiz",
+      "date": "2026-12-07T16:15:00"
+    },
+    "quiniela_match_number": 9,
+    "baseline": {
+      "probabilities": {
+        "1": 39.20207740223849,
+        "X": 28.48030726312489,
+        "2": 32.31761533463663
+      },
+      "recommended": "1",
+      "confidence": 39.20207740223849,
+      "factors": {
+        "home_away": 1.47,
+        "away_performance": -0.4,
+        "form": 0.06,
+        "h2h": 0.0,
+        "rest_days": 0.0,
+        "importance": -1.34,
+        "importance_tension": 4.0,
+        "match_balance": 0.0,
+        "standings": 1.37,
+        "weather": 0.0,
+        "players": 0.0,
+        "total": 4.673,
+        "poisson_lambda_home": 1.501391936,
+        "poisson_lambda_away": 1.3884275199999998,
+        "predicted_score": "1-1",
+        "neutral_ground": false,
+        "xg_used": false,
+        "odds_used": false,
+        "losilla_used": true,
+        "losilla_data": {
+          "jugados": {
+            "1": 34.52,
+            "X": 23.22,
+            "2": 42.26
+          },
+          "probables": {
+            "1": 32.35,
+            "X": 26.25,
+            "2": 41.4
+          },
+          "lae": {
+            "1": 45.0,
+            "X": 26.0,
+            "2": 29.0
+          }
+        }
+      },
+      "predicted_score": "1-1"
+    },
+    "ai_analysis": {
+      "match_id": "q9",
+      "recommended_sign": "1",
+      "confidence": 60.0,
+      "adjustments": {
+        "1": 6.0,
+        "X": -3.0,
+        "2": -3.0
+      },
+      "reasoning": "El equipo local, Burgos, ha mostrado una buena forma en casa y tiene una ventaja clara en puntos por partido. A pesar de la importancia del partido, el equipo visitante Cádiz ha tenido una peor forma y menos puntos por partido fuera de casa.",
+      "key_factors": [
+        "Forma local",
+        "Puntos por partido local",
+        "Importancia del partido"
+      ],
+      "risks": [
+        "Forma del visitante"
+      ],
+      "data_gaps": [
+        "Sin cuotas",
+        "Sin bajas/noticias fiables",
+        "Sin xG"
+      ],
+      "revised": false,
+      "home_bias_assessment": "justified",
+      "baseline_challenge": "",
+      "data_evidence": [
+        "Burgos ha ganado 4 de sus últimos 5 partidos en casa",
+        "Burgos tiene 2.00 PPG en casa, mientras que Cádiz solo 1.00 PPG fuera",
+        "El partido es importante para Burgos, lo que aumenta la urgencia local"
+      ],
+      "prior_knowledge": [],
+      "used_prior": false
+    },
+    "debate": null,
+    "error": null,
+    "final_probabilities": {
+      "1": 41.932077402238484,
+      "X": 27.11530726312489,
+      "2": 30.95261533463663
+    },
+    "final_prediction": "1",
+    "final_confidence": 41.932077402238484,
+    "data_quality": {
+      "score": 0.65,
+      "has_odds": false,
+      "has_losilla": true,
+      "has_injuries": false,
+      "has_xg": false,
+      "matches_home": 5,
+      "matches_away": 5,
+      "warnings": [
+        "Sin cuotas",
+        "Sin bajas/noticias fiables",
+        "Sin xG"
+      ]
+    },
+    "flags": [
+      "dudoso"
+    ],
+    "ai_status": "applied",
+    "home_bias_check": {
+      "baseline_home_favored": true,
+      "baseline_home_gap": 6.88,
+      "home_ppp": 2.0,
+      "away_ppp": 1.0,
+      "venue_edge": 1.0,
+      "home_sample": 5,
+      "away_sample": 5,
+      "sample_ok": true,
+      "risk": "low",
+      "reason": "Baseline favorece al local (gap 6.9); local 2.00 PPG en casa vs visitante 1.00 PPG fuera; muestra 5/5."
+    },
+    "home_bias_assessment": "justified",
+    "baseline_challenge": "",
+    "used_prior": false,
+    "prior_knowledge": []
+  },
+  {
+    "match_info": {
+      "home_team": "CD Castellón",
+      "away_team": "Almería",
+      "date": "2026-12-06T16:15:00"
+    },
+    "quiniela_match_number": 10,
+    "baseline": {
+      "probabilities": {
+        "1": 42.38814859452661,
+        "X": 29.27815331516864,
+        "2": 28.33369809030475
+      },
+      "recommended": "1",
+      "confidence": 42.38814859452661,
+      "factors": {
+        "home_away": 1.24,
+        "away_performance": 2.36,
+        "form": -0.63,
+        "h2h": 0.0,
+        "rest_days": 0.0,
+        "importance": 0.0,
+        "importance_tension": 4.0,
+        "match_balance": 0.83,
+        "standings": -0.2,
+        "weather": 0.0,
+        "players": 0.0,
+        "total": -2.1239999999999997,
+        "poisson_lambda_home": 1.7194845760000002,
+        "poisson_lambda_away": 1.327324192,
+        "predicted_score": "1-1",
+        "neutral_ground": false,
+        "xg_used": false,
+        "odds_used": false,
+        "losilla_used": true,
+        "losilla_data": {
+          "jugados": {
+            "1": 43.94,
+            "X": 28.66,
+            "2": 27.4
+          },
+          "probables": {
+            "1": 40.45,
+            "X": 28.98,
+            "2": 30.57
+          },
+          "lae": {
+            "1": 39.0,
+            "X": 29.0,
+            "2": 32.0
+          }
+        }
+      },
+      "predicted_score": "1-1"
+    },
+    "ai_analysis": {
+      "match_id": "q10",
+      "recommended_sign": "2",
+      "confidence": 60.0,
+      "adjustments": {
+        "1": -2.0,
+        "X": 0.0,
+        "2": 2.0
+      },
+      "reasoning": "El CD Castellón ha mostrado una buena forma en casa, pero Almería ha sido muy consistente en sus últimos partidos fuera de casa. La brecha en el puntuación por partido (PPG) es mínima, pero el rendimiento de Almería fuera de casa sugiere que podrían tener una mejor oportunidad de ganar.",
+      "key_factors": [
+        "Forma del CD Castellón en casa",
+        "Forma consistente de Almería fuera de casa"
+      ],
+      "risks": [
+        "El CD Castellón tiene una urgencia en casa, pero Almería también es muy consistente fuera de casa"
+      ],
+      "data_gaps": [
+        "Sin cuotas",
+        "Sin bajas/noticias fiables",
+        "Sin xG"
+      ],
+      "revised": false,
+      "home_bias_assessment": "suspected",
+      "baseline_challenge": "El visitante Almería tiene una mejor forma fuera de casa, lo que justifica un ajuste positivo.",
+      "data_evidence": [
+        "Forma de Almería (4 victorias en las últimas 5 partidos fuera)",
+        "PPG de Almería fuera (0.8) vs PPG de Castellón en casa (2.6)"
+      ],
+      "prior_knowledge": [],
+      "used_prior": false
+    },
+    "debate": null,
+    "error": null,
+    "final_probabilities": {
+      "1": 41.478148594526616,
+      "X": 29.278153315168638,
+      "2": 29.243698090304747
+    },
+    "final_prediction": "1",
+    "final_confidence": 41.478148594526616,
+    "data_quality": {
+      "score": 0.65,
+      "has_odds": false,
+      "has_losilla": true,
+      "has_injuries": false,
+      "has_xg": false,
+      "matches_home": 5,
+      "matches_away": 5,
+      "warnings": [
+        "Sin cuotas",
+        "Sin bajas/noticias fiables",
+        "Sin xG"
+      ]
+    },
+    "flags": [
+      "dudoso"
+    ],
+    "ai_status": "applied",
+    "home_bias_check": {
+      "baseline_home_favored": true,
+      "baseline_home_gap": 13.11,
+      "home_ppp": 2.6,
+      "away_ppp": 2.6,
+      "venue_edge": 0.0,
+      "home_sample": 5,
+      "away_sample": 5,
+      "sample_ok": true,
+      "risk": "medium",
+      "reason": "Baseline favorece al local (gap 13.1); local 2.60 PPG en casa vs visitante 2.60 PPG fuera; muestra 5/5."
+    },
+    "home_bias_assessment": "suspected",
+    "baseline_challenge": "El visitante Almería tiene una mejor forma fuera de casa, lo que justifica un ajuste positivo.",
+    "used_prior": false,
+    "prior_knowledge": []
+  },
+  {
+    "match_info": {
+      "home_team": "AD Ceuta",
+      "away_team": "Albacete Balompié",
+      "date": "2026-12-06T18:30:00"
+    },
+    "quiniela_match_number": 11,
+    "baseline": {
+      "probabilities": {
+        "1": 22.21968365358426,
+        "X": 24.15303812353131,
+        "2": 53.62727822288442
+      },
+      "recommended": "2",
+      "confidence": 53.62727822288442,
+      "factors": {
+        "home_away": -1.75,
+        "away_performance": -0.55,
+        "form": -5.1,
+        "h2h": 0.0,
+        "rest_days": 0.0,
+        "importance": 0.5,
+        "importance_tension": 4.0,
+        "match_balance": 0.38,
+        "standings": -0.71,
+        "weather": 0.0,
+        "players": 0.0,
+        "total": -6.805,
+        "poisson_lambda_home": 1.219848,
+        "poisson_lambda_away": 2.2946516,
+        "predicted_score": "1-2",
+        "neutral_ground": false,
+        "xg_used": false,
+        "odds_used": false,
+        "losilla_used": true,
+        "losilla_data": {
+          "jugados": {
+            "1": 93.49,
+            "X": 4.7,
+            "2": 1.81
+          },
+          "probables": {
+            "1": 75.27,
+            "X": 15.34,
+            "2": 9.39
+          },
+          "lae": {
+            "1": 90.0,
+            "X": 6.0,
+            "2": 4.0
+          }
+        }
+      },
+      "predicted_score": "1-2"
+    },
+    "ai_analysis": {
+      "match_id": "q11",
+      "recommended_sign": "2",
+      "confidence": 53.63,
+      "adjustments": {
+        "1": -2.0,
+        "X": 0.0,
+        "2": 2.0
+      },
+      "reasoning": "El equipo visitante Albacete Balompié ha mostrado una mejor forma y está en una mejor racha de resultados. Además, el equipo local AD Ceuta ha tenido una mala forma y se encuentra en una posición más baja en la tabla. A pesar de la importancia del partido para el equipo local, la ventaja del visitante en forma y resultados recientes sugiere que es más probable un triunfo visitante.",
+      "key_factors": [
+        "Forma del equipo visitante",
+        "Posición en la tabla del equipo local",
+        "Racha de resultados"
+      ],
+      "risks": [
+        "Forma irregular del equipo local",
+        "Importancia del partido para el equipo local"
+      ],
+      "data_gaps": [
+        "Sin cuotas",
+        "Sin bajas/noticias fiables",
+        "Sin xG"
+      ],
+      "revised": false,
+      "home_bias_assessment": "not_applicable",
+      "baseline_challenge": "",
+      "data_evidence": [
+        "Forma del equipo visitante (5 victorias en las últimas 5 partidos)",
+        "Posición en la tabla del equipo local (22º con 5 puntos)",
+        "Racha de resultados del equipo visitante (5 victorias en las últimas 5 partidos)"
+      ],
+      "prior_knowledge": [],
+      "used_prior": false
+    },
+    "debate": null,
+    "error": null,
+    "final_probabilities": {
+      "1": 21.30968365358426,
+      "X": 24.153038123531314,
+      "2": 54.537278222884424
+    },
+    "final_prediction": "2",
+    "final_confidence": 54.537278222884424,
+    "data_quality": {
+      "score": 0.65,
+      "has_odds": false,
+      "has_losilla": true,
+      "has_injuries": false,
+      "has_xg": false,
+      "matches_home": 5,
+      "matches_away": 5,
+      "warnings": [
+        "Sin cuotas",
+        "Sin bajas/noticias fiables",
+        "Sin xG"
+      ]
+    },
+    "flags": [],
+    "ai_status": "applied",
+    "home_bias_check": {
+      "baseline_home_favored": false,
+      "baseline_home_gap": -31.41,
+      "home_ppp": 0.6,
+      "away_ppp": 0.6,
+      "venue_edge": 0.0,
+      "home_sample": 5,
+      "away_sample": 5,
+      "sample_ok": true,
+      "risk": "low",
+      "reason": "Baseline no favorece al local (gap -31.4); local 0.60 PPG en casa vs visitante 0.60 PPG fuera; muestra 5/5."
+    },
+    "home_bias_assessment": "not_applicable",
+    "baseline_challenge": "",
+    "used_prior": false,
+    "prior_knowledge": []
+  },
+  {
+    "match_info": {
+      "home_team": "Córdoba",
+      "away_team": "Las Palmas",
+      "date": "2026-12-07T18:30:00"
+    },
+    "quiniela_match_number": 12,
+    "baseline": {
+      "probabilities": {
+        "1": 57.32543205186914,
+        "X": 25.903595801757167,
+        "2": 16.7709721463737
+      },
+      "recommended": "1",
+      "confidence": 57.32543205186914,
+      "factors": {
+        "home_away": 1.6,
+        "away_performance": 1.64,
+        "form": 0.72,
+        "h2h": 0.0,
+        "rest_days": 0.0,
+        "importance": 0.0,
+        "importance_tension": 2.96,
+        "match_balance": 0.94,
+        "standings": 0.08,
+        "weather": 0.0,
+        "players": 0.0,
+        "total": 0.7360000000000002,
+        "poisson_lambda_home": 2.45204608,
+        "poisson_lambda_away": 1.5453366080000002,
+        "predicted_score": "2-1",
+        "neutral_ground": false,
+        "xg_used": false,
+        "odds_used": false,
+        "losilla_used": true,
+        "losilla_data": {
+          "jugados": {
+            "1": 94.34,
+            "X": 4.22,
+            "2": 1.44
+          },
+          "probables": {
+            "1": 82.33,
+            "X": 12.44,
+            "2": 5.23
+          },
+          "lae": {
+            "1": 89.0,
+            "X": 7.0,
+            "2": 4.0
+          }
+        }
+      },
+      "predicted_score": "2-1"
+    },
+    "ai_analysis": {
+      "match_id": "q12",
+      "recommended_sign": "1",
+      "confidence": 60.0,
+      "adjustments": {
+        "1": 6.0,
+        "X": -3.0,
+        "2": -3.0
+      },
+      "reasoning": "El Córdoba ha mostrado una excelente forma en casa, con 5 victorias consecutivas. Las Palmas, por su parte, ha tenido una buena forma fuera, pero no tanto como el local. La brecha en PPG entre ambos equipos respalda la ventaja local.",
+      "key_factors": [
+        "Forma del Córdoba en casa",
+        "Forma de Las Palmas fuera",
+        "PPG local vs visitante"
+      ],
+      "risks": [
+        "Forma de Las Palmas podría ser más estable que sugiere el último partido"
+      ],
+      "data_gaps": [
+        "Sin cuotas",
+        "Sin bajas/noticias fiables",
+        "Sin xG"
+      ],
+      "revised": false,
+      "home_bias_assessment": "justified",
+      "baseline_challenge": "",
+      "data_evidence": [
+        "Córdoba ha ganado 5 de sus últimos 5 partidos en casa",
+        "Las Palmas ha ganado 3 de sus últimos 5 partidos fuera",
+        "Córdoba tiene 2.40 PPG en casa vs 1.20 PPG de Las Palmas fuera"
+      ],
+      "prior_knowledge": [],
+      "used_prior": false
+    },
+    "debate": null,
+    "error": null,
+    "final_probabilities": {
+      "1": 60.05543205186913,
+      "X": 24.538595801757165,
+      "2": 15.4059721463737
+    },
+    "final_prediction": "1",
+    "final_confidence": 60.05543205186913,
+    "data_quality": {
+      "score": 0.65,
+      "has_odds": false,
+      "has_losilla": true,
+      "has_injuries": false,
+      "has_xg": false,
+      "matches_home": 5,
+      "matches_away": 5,
+      "warnings": [
+        "Sin cuotas",
+        "Sin bajas/noticias fiables",
+        "Sin xG"
+      ]
+    },
+    "flags": [],
+    "ai_status": "applied",
+    "home_bias_check": {
+      "baseline_home_favored": true,
+      "baseline_home_gap": 31.42,
+      "home_ppp": 2.4,
+      "away_ppp": 1.2,
+      "venue_edge": 1.2,
+      "home_sample": 5,
+      "away_sample": 5,
+      "sample_ok": true,
+      "risk": "low",
+      "reason": "Baseline favorece al local (gap 31.4); local 2.40 PPG en casa vs visitante 1.20 PPG fuera; muestra 5/5."
+    },
+    "home_bias_assessment": "justified",
+    "baseline_challenge": "",
+    "used_prior": false,
+    "prior_knowledge": []
+  },
+  {
+    "match_info": {
+      "home_team": "Sabadell",
+      "away_team": "Eibar",
+      "date": "2026-12-05T16:15:00"
+    },
+    "quiniela_match_number": 13,
+    "baseline": {
+      "probabilities": {
+        "1": 31.69757974815796,
+        "X": 28.206910572120268,
+        "2": 40.09550967972177
+      },
+      "recommended": "2",
+      "confidence": 40.09550967972177,
+      "factors": {
+        "home_away": 0.0,
+        "away_performance": 2.0,
+        "form": -1.2,
+        "h2h": 0.0,
+        "rest_days": 0.0,
+        "importance": -1.36,
+        "importance_tension": 1.36,
+        "match_balance": 0.31,
+        "standings": -0.81,
+        "weather": 0.0,
+        "players": 0.0,
+        "total": -5.665000000000001,
+        "poisson_lambda_home": 1.1811387199999999,
+        "poisson_lambda_away": 1.2159516599999998,
+        "predicted_score": "1-1",
+        "neutral_ground": false,
+        "xg_used": false,
+        "odds_used": false,
+        "losilla_used": true,
+        "losilla_data": {
+          "jugados": {
+            "1": 25.47,
+            "X": 21.8,
+            "2": 52.73
+          },
+          "probables": {
+            "1": 29.5,
+            "X": 26.67,
+            "2": 43.83
+          },
+          "lae": {
+            "1": 19.0,
+            "X": 25.0,
+            "2": 56.0
+          }
+        }
+      },
+      "predicted_score": "1-1"
+    },
+    "ai_analysis": {
+      "match_id": "q13",
+      "recommended_sign": "2",
+      "confidence": 60.0,
+      "adjustments": {
+        "1": -2.0,
+        "X": 1.0,
+        "2": 1.0
+      },
+      "reasoning": "El Eibar tiene una mejor forma y posición en la tabla, además de un mayor rendimiento fuera de casa. La urgencia del partido y el desequilibrio en la importancia favorecen al visitante.",
+      "key_factors": [
+        "Forma del Eibar",
+        "Posición en la tabla",
+        "Rendimiento fuera de casa"
+      ],
+      "risks": [
+        "Forma negativa del Sabadell",
+        "Urgencia del partido"
+      ],
+      "data_gaps": [
+        "Sin cuotas",
+        "Sin bajas/noticias fiables",
+        "Sin xG"
+      ],
+      "revised": false,
+      "home_bias_assessment": "not_applicable",
+      "baseline_challenge": "",
+      "data_evidence": [
+        "Forma_last_5 del Eibar: W, L, D, D, L",
+        "Posición en la tabla del Eibar: 5",
+        "Rendimiento fuera de casa del Eibar: 1.2 PPG"
+      ],
+      "prior_knowledge": [],
+      "used_prior": false
+    },
+    "debate": {
+      "revised": true,
+      "sign_changed": false,
+      "revised_analysis": {
+        "match_id": "q13",
+        "recommended_sign": "2",
+        "confidence": 60.0,
+        "adjustments": {
+          "1": -2.0,
+          "X": 1.0,
+          "2": 1.0
+        },
+        "reasoning": "El Eibar tiene una mejor forma y posición en la tabla, además de un mayor rendimiento fuera de casa. La urgencia del partido y el desequilibrio en la importancia favorecen al visitante. Sin embargo, el digest muestra una tendencia a favor de los locales en la mayoría de los partidos, lo que justifica un ajuste ligeramente más positivo para el empate.",
+        "key_factors": [
+          "Forma del Eibar",
+          "Posición en la tabla",
+          "Rendimiento fuera de casa"
+        ],
+        "risks": [
+          "Forma negativa del Sabadell",
+          "Urgencia del partido"
+        ],
+        "data_gaps": [
+          "Sin cuotas",
+          "Sin bajas/noticias fiables",
+          "Sin xG"
+        ],
+        "revised": true,
+        "home_bias_assessment": "not_applicable",
+        "baseline_challenge": "",
+        "data_evidence": [
+          "Forma_last_5 del Eibar: W, L, D, D, L",
+          "Posición en la tabla del Eibar: 5",
+          "Rendimiento fuera de casa del Eibar: 1.2 PPG"
+        ],
+        "prior_knowledge": [],
+        "used_prior": false
+      },
+      "latency_ms": 11746
+    },
+    "error": null,
+    "final_probabilities": {
+      "1": 30.78757974815796,
+      "X": 28.66191057212027,
+      "2": 40.55050967972177
+    },
+    "final_prediction": "2",
+    "final_confidence": 40.55050967972177,
+    "data_quality": {
+      "score": 0.65,
+      "has_odds": false,
+      "has_losilla": true,
+      "has_injuries": false,
+      "has_xg": false,
+      "matches_home": 5,
+      "matches_away": 5,
+      "warnings": [
+        "Sin cuotas",
+        "Sin bajas/noticias fiables",
+        "Sin xG"
+      ]
+    },
+    "flags": [
+      "dudoso"
+    ],
+    "ai_status": "applied",
+    "home_bias_check": {
+      "baseline_home_favored": false,
+      "baseline_home_gap": -8.4,
+      "home_ppp": 1.4,
+      "away_ppp": 1.2,
+      "venue_edge": 0.2,
+      "home_sample": 5,
+      "away_sample": 5,
+      "sample_ok": true,
+      "risk": "low",
+      "reason": "Baseline no favorece al local (gap -8.4); local 1.40 PPG en casa vs visitante 1.20 PPG fuera; muestra 5/5."
+    },
+    "home_bias_assessment": "not_applicable",
+    "baseline_challenge": "",
+    "used_prior": false,
+    "prior_knowledge": []
+  },
+  {
+    "match_info": {
+      "home_team": "Sporting Gijón",
+      "away_team": "Granada",
+      "date": "2026-12-06T18:30:00"
+    },
+    "quiniela_match_number": 14,
+    "baseline": {
+      "probabilities": {
+        "1": 16.7099232285736,
+        "X": 26.357622090864087,
+        "2": 56.93245468056233
+      },
+      "recommended": "2",
+      "confidence": 56.93245468056233,
+      "factors": {
+        "home_away": -0.29,
+        "away_performance": 1.64,
+        "form": -4.09,
+        "h2h": 0.0,
+        "rest_days": 0.0,
+        "importance": -1.9,
+        "importance_tension": 1.9,
+        "match_balance": 0.37,
+        "standings": -0.73,
+        "weather": 0.0,
+        "players": 0.0,
+        "total": -7.977,
+        "poisson_lambda_home": 1.0241304,
+        "poisson_lambda_away": 1.9959228000000002,
+        "predicted_score": "1-1",
+        "neutral_ground": false,
+        "xg_used": false,
+        "odds_used": false,
+        "losilla_used": true,
+        "losilla_data": {
+          "jugados": {
+            "1": 45.5,
+            "X": 27.48,
+            "2": 27.02
+          },
+          "probables": {
+            "1": 39.77,
+            "X": 28.93,
+            "2": 31.3
+          },
+          "lae": {
+            "1": 58.0,
+            "X": 24.0,
+            "2": 18.0
+          }
+        }
+      },
+      "predicted_score": "1-1"
+    },
+    "ai_analysis": {
+      "match_id": "q14",
+      "recommended_sign": "2",
+      "confidence": 56.93,
+      "adjustments": {
+        "1": -3.0,
+        "X": -3.0,
+        "2": 6.0
+      },
+      "reasoning": "El equipo visitante Granada ha mostrado una excelente forma y defensa, mientras que el local Sporting Gijón ha tenido una mala racha. La ventaja del visitante en forma y defensa, junto con la baja importancia del partido para el local, sugiere un ajuste positivo para la victoria del visitante.",
+      "key_factors": [
+        "Forma del visitante",
+        "Defensa del visitante",
+        "Racha negativa del local"
+      ],
+      "risks": [
+        "Racha negativa del local podría revertirse"
+      ],
+      "data_gaps": [
+        "Sin cuotas",
+        "Sin bajas/noticias fiables",
+        "Sin xG"
+      ],
+      "revised": false,
+      "home_bias_assessment": "not_applicable",
+      "baseline_challenge": "",
+      "data_evidence": [
+        "Forma del visitante (5 victorias en las últimas 5 partidos)",
+        "Defensa del visitante (1.8 goles promedio en las últimas 5 partidos)",
+        "Racha negativa del local (5 derrotas en las últimas 5 partidos)"
+      ],
+      "prior_knowledge": [],
+      "used_prior": false
+    },
+    "debate": null,
+    "error": null,
+    "final_probabilities": {
+      "1": 15.344923228573599,
+      "X": 24.992622090864085,
+      "2": 59.66245468056231
+    },
+    "final_prediction": "2",
+    "final_confidence": 59.66245468056231,
+    "data_quality": {
+      "score": 0.65,
+      "has_odds": false,
+      "has_losilla": true,
+      "has_injuries": false,
+      "has_xg": false,
+      "matches_home": 5,
+      "matches_away": 5,
+      "warnings": [
+        "Sin cuotas",
+        "Sin bajas/noticias fiables",
+        "Sin xG"
+      ]
+    },
+    "flags": [],
+    "ai_status": "applied",
+    "home_bias_check": {
+      "baseline_home_favored": false,
+      "baseline_home_gap": -40.22,
+      "home_ppp": 1.2,
+      "away_ppp": 2.0,
+      "venue_edge": -0.8,
+      "home_sample": 5,
+      "away_sample": 5,
+      "sample_ok": true,
+      "risk": "low",
+      "reason": "Baseline no favorece al local (gap -40.2); local 1.20 PPG en casa vs visitante 2.00 PPG fuera; muestra 5/5."
+    },
+    "home_bias_assessment": "not_applicable",
+    "baseline_challenge": "",
+    "used_prior": false,
+    "prior_knowledge": []
+  },
+  {
+    "match_info": {
+      "home_team": "Sevilla",
+      "away_team": "Málaga",
+      "date": "2026-12-07T21:00:00"
+    },
+    "quiniela_match_number": 15,
+    "baseline": {
+      "probabilities": {
+        "1": 69.3305113132891,
+        "X": 25.174418097706834,
+        "2": 5.495070589004061
+      },
+      "recommended": "1",
+      "confidence": 69.3305113132891,
+      "factors": {
+        "home_away": 0.0,
+        "away_performance": -1.2,
+        "form": 3.4,
+        "h2h": 0.0,
+        "rest_days": 0.0,
+        "importance": -2.7,
+        "importance_tension": 2.7,
+        "match_balance": 0.0,
+        "standings": 1.64,
+        "weather": 0.0,
+        "players": 0.0,
+        "total": 6.67,
+        "poisson_lambda_home": 2.2960667999999997,
+        "poisson_lambda_away": 0.8507663999999999,
+        "predicted_score": "2-0",
+        "neutral_ground": false,
+        "xg_used": false,
+        "odds_used": false,
+        "losilla_used": true,
+        "losilla_data": {
+          "jugados": {
+            "local_0": 6.25,
+            "local_1": 37.98,
+            "local_2": 31.41,
+            "local_M": 24.36,
+            "visit_0": 4.83,
+            "visit_1": 35.34,
+            "visit_2": 22.63,
+            "visit_M": 37.2
+          },
+          "probables": {
+            "local_0": 28.23,
+            "local_1": 35.7,
+            "local_2": 22.58,
+            "local_M": 13.49,
+            "visit_0": 23.01,
+            "visit_1": 33.81,
+            "visit_2": 24.84,
+            "visit_M": 18.34
+          },
+          "lae": {
+            "local_0": 6.0,
+            "local_1": 34.0,
+            "local_2": 38.0,
+            "local_M": 22.0,
+            "visit_0": 7.0,
+            "visit_1": 30.0,
+            "visit_2": 29.0,
+            "visit_M": 34.0
+          }
+        }
+      },
+      "predicted_score": "2-0"
+    },
+    "ai_analysis": {
+      "match_id": "q15",
+      "recommended_sign": "1",
+      "confidence": 65.0,
+      "adjustments": {
+        "1": 6.0,
+        "X": -3.0,
+        "2": -3.0
+      },
+      "reasoning": "El Sevilla, con una buena forma y ventaja en casa, debería ganar. La mala forma del Málaga y la brecha en puntos por partido respaldan esta predicción.",
+      "key_factors": [
+        "Forma positiva del Sevilla",
+        "Ventaja en casa",
+        "Mala forma del Málaga"
+      ],
+      "risks": [
+        "Forma irregular del Sevilla",
+        "Posible error en el análisis de la brecha de PPG"
+      ],
+      "data_gaps": [
+        "Sin cuotas",
+        "Sin bajas/noticias fiables",
+        "Sin xG"
+      ],
+      "revised": false,
+      "home_bias_assessment": "justified",
+      "baseline_challenge": "",
+      "data_evidence": [
+        "Sevilla con 1.6 PPG en casa vs 0.4 PPG del Málaga fuera",
+        "Forma positiva del Sevilla (3 victorias en las últimas 5 partidos)"
+      ],
+      "prior_knowledge": [],
+      "used_prior": false
+    },
+    "debate": null,
+    "error": null,
+    "final_probabilities": {
+      "1": 72.0605113132891,
+      "X": 23.809418097706835,
+      "2": 4.130070589004061
+    },
+    "final_prediction": "1",
+    "final_confidence": 72.0605113132891,
+    "data_quality": {
+      "score": 0.65,
+      "has_odds": false,
+      "has_losilla": true,
+      "has_injuries": false,
+      "has_xg": false,
+      "matches_home": 5,
+      "matches_away": 5,
+      "warnings": [
+        "Sin cuotas",
+        "Sin bajas/noticias fiables",
+        "Sin xG"
+      ]
+    },
+    "flags": [],
+    "ai_status": "applied",
+    "home_bias_check": {
+      "baseline_home_favored": true,
+      "baseline_home_gap": 44.16,
+      "home_ppp": 1.6,
+      "away_ppp": 0.4,
+      "venue_edge": 1.2,
+      "home_sample": 5,
+      "away_sample": 5,
+      "sample_ok": true,
+      "risk": "low",
+      "reason": "Baseline favorece al local (gap 44.2); local 1.60 PPG en casa vs visitante 0.40 PPG fuera; muestra 5/5."
+    },
+    "home_bias_assessment": "justified",
+    "baseline_challenge": "",
+    "used_prior": false,
+    "prior_knowledge": []
+  }
+]
