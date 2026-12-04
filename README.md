@@ -109,8 +109,9 @@ Copia `.env.example` a `.env` y rellena `LLM_MODEL` con el nombre exacto del mod
 ### Uso
 
 ```bash
-# 1. Descarga la jornada actual de Quiniela15 y genera el baseline de la app
+# 1. Descarga la jornada actual y los históricos actuales, y genera el baseline
 python main.py analyze
+# Fuentes: Quiniela15 (jornada) y football-data.co.uk (resultados y clasificaciones)
 # Si no hay red o quieres usar los JSON locales:
 python main.py analyze --no-refresh
 

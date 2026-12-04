@@ -56,6 +56,23 @@ def main(refresh=True):
     """Función principal para el análisis de la quiniela."""
     if refresh:
         try:
+            from scrapers.football_data_uk import refresh_historical_data
+
+            historicos = refresh_historical_data()
+            print(
+                "Históricos actualizados desde football-data.co.uk: "
+                f"temporada {historicos['season_code']} "
+                f"({historicos['la_liga_matches']} La Liga, "
+                f"{historicos['segunda_matches']} Segunda)."
+            )
+        except Exception as exc:
+            print(
+                "Advertencia: no se pudieron actualizar los históricos "
+                f"automáticamente: {exc}"
+            )
+            print("Se usarán los históricos locales.")
+
+        try:
             from scrapers.quiniela15 import refresh_local_quiniela
 
             jornada, total = refresh_local_quiniela()
