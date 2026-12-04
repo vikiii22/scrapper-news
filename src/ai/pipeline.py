@@ -100,6 +100,34 @@ def run_pipeline(
     }
 
 
+def format_match_result(record: dict, position: int) -> str:
+    """Formatea el 1X2 final y el razonamiento aplicado de un partido."""
+    match_info = record.get("match_info") or {}
+    home = match_info.get("home_team", "?")
+    away = match_info.get("away_team", "?")
+    status = record.get("ai_status")
+
+    if status != "applied" or not record.get("final_prediction"):
+        error = record.get("error") or "sin análisis"
+        return (
+            f"{position}. {home} vs {away} - sin resultado ({status})\n"
+            f"   Error: {error}"
+        )
+
+    debate = record.get("debate") or {}
+    analysis = (
+        debate.get("revised_analysis")
+        or record.get("ai_analysis")
+        or {}
+    )
+    reasoning = analysis.get("reasoning") or "Sin razonamiento disponible."
+
+    return (
+        f"{position}. {home} vs {away} - 1X2: {record['final_prediction']}\n"
+        f"   Razonamiento: {reasoning}"
+    )
+
+
 def main(argv=None) -> int:
     """CLI ``analyze-ai``."""
     parser = argparse.ArgumentParser(
@@ -171,8 +199,12 @@ def main(argv=None) -> int:
         f"({report['applied']} aplicados, {report['skipped']} omitidos, "
         f"{report['failed']} fallidos)."
     )
+    print("\nResultados:")
+    for position, record in enumerate(result["records"], start=1):
+        print(format_match_result(record, position))
+
     print(
-        f"Salidas: {args.app_api_dir / 'predictions_ai.json'}, "
+        f"\nSalidas: {args.app_api_dir / 'predictions_ai.json'}, "
         f"{args.processed_dir / 'upcoming_match_predictions_ai.json'}, "
         f"{args.processed_dir / 'ai_jornada_report.json'}"
     )

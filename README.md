@@ -115,6 +115,8 @@ python main.py analyze
 # 2. Ejecuta la capa IA sobre ese baseline
 python main.py analyze-ai
 
+# Al terminar, imprime el 1X2 final y el razonamiento aplicado de cada partido.
+
 # Inspecciona los dossiers sin llamar al modelo
 python main.py analyze-ai --dry-run --limit 3
 

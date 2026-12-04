@@ -146,3 +146,43 @@ def test_pipeline_record_includes_home_bias_audit(
     assert "home_bias_check" in record
     assert record["home_bias_check"]["risk"] in {"low", "medium", "high"}
     assert record["home_bias_assessment"] == "justified"
+
+
+def test_format_match_result_includes_1x2_and_reasoning(records):
+    text = pipeline.format_match_result(records[0], 1)
+
+    assert "1X2: 1" in text
+    assert "razonamiento: ok" in text.lower()
+
+
+def test_format_match_result_reports_failed_match(records):
+    record = {
+        **records[0],
+        "ai_status": "failed",
+        "error": "boom",
+        "ai_analysis": None,
+        "debate": None,
+    }
+
+    text = pipeline.format_match_result(record, 2)
+
+    assert "sin resultado" in text
+    assert "boom" in text
+
+
+def test_format_match_result_uses_revised_reasoning(records):
+    record = {
+        **records[0],
+        "final_prediction": "X",
+        "debate": {
+            "revised_analysis": {
+                "reasoning": "revisado",
+                "recommended_sign": "X",
+            }
+        },
+    }
+
+    text = pipeline.format_match_result(record, 1)
+
+    assert "1X2: X" in text
+    assert "revisado" in text
